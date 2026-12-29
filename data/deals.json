@@ -1,98 +1,67 @@
 {
  "version": 1,
  "demo": false,
- "actualizado": "2026-12-29T14:50-03:00",
+ "actualizado": "2026-12-29T15:10-03:00",
  "resumen": {
-  "revisados": 148,
+  "revisados": 166,
   "desde": "2026-12-29",
   "ofertas_reales": 0,
-  "posibles_inflados": 0,
+  "posibles_inflados": 2,
   "filtrados": {
    "reacondicionado": 0,
    "formato": 9,
    "sin_volumen": 0,
-   "sin_stock": 71,
-   "sin_referencia": 34,
-   "bajo_umbral": 34
+   "sin_stock": 5,
+   "stock_dudoso": 30,
+   "ilegible": 8,
+   "sin_referencia": 61,
+   "bajo_umbral": 50
   },
   "ejemplos_filtrados": [
    {
     "titulo": "Lattafa Fakhar Black EDP 100 ml",
     "tienda": "Silk Perfumes",
-    "motivo": "sin_stock",
-    "detalle": "agotado en la tienda"
-   },
-   {
-    "titulo": "Lattafa Sheikh Al Shuyukh Luxe Edition EDP 100 ml",
-    "tienda": "Silk Perfumes",
-    "motivo": "sin_stock",
-    "detalle": "agotado en la tienda"
+    "motivo": "stock_dudoso",
+    "detalle": "la página no permite confirmarlo",
+    "muestra": "[Lattafa](https://silkperfumes.cl/collections/lattafa)| SKU: LTTF78 # Lattafa Fakhar Black EDP 100 ml Inspirado en Yves Saint Laurent – Y Eau de Parfum **$22.990** $50.590 **Agotado** Lattafa Fakhar Black EDP 100 ml está agotado y se enviará tan pronto como vuelva a estar disponible. No se ha podido cargar la disponibilidad de retiro ### **Envío a Domicilio** ## Envío a Domicilio El plazo de entrega de la compra incluye tanto la preparación del pedido en"
    },
    {
     "titulo": "Lattafa Khamrah EDP 100 ml",
     "tienda": "Silk Perfumes",
-    "motivo": "sin_stock",
-    "detalle": "agotado en la tienda"
+    "motivo": "stock_dudoso",
+    "detalle": "la página no permite confirmarlo"
+   },
+   {
+    "titulo": "Lattafa Suqraat EDP 100 ml",
+    "tienda": "Silk Perfumes",
+    "motivo": "stock_dudoso",
+    "detalle": "la página no permite confirmarlo"
    },
    {
     "titulo": "Afnan 9 AM Pour Femme EDP 100 ML (M)",
     "tienda": "Elite Perfumes",
     "motivo": "sin_stock",
-    "detalle": "agotado en la tienda"
+    "detalle": "agotado en la tienda",
+    "muestra": "=Lattafa) [Armaf](https://www.eliteperfumes.cl/search?options[prefix]=last&q=Armaf) Cargando... Oferta Exclusiva Online [Afnan](/collections/afnan) | SKU: 629017107259162 Agotado Ahorra 27 % # Afnan 9 AM Pour Femme EDP 100 ML (M) **$32.990** ~~$44.990~~ Precio unitario / **Agotado** Impuestos incluidos. [Los gastos de envío](/policies/shipping-policy) se calcularán al momento de pagar. **Disponibilidad:** * Bodega Falabella: 0 * BODEGA OU 33: 0 * Internet: 0 * Bodega Tester Marina: 0 * Costanera Center: 0 * MARINA ARAUCO: 0 * NUEVA SUCURSAL: 0 * Salvador Sanfuentes 2608: 0 * S"
    },
    {
-    "titulo": "Lattafa Pride Art Of Nature II EDP 100 ML",
+    "titulo": "Giorgio Armani Acqua Di Gioia Set EDP 100 ML + Crema 50 ML + EDP 15 ML (M)",
     "tienda": "Elite Perfumes",
     "motivo": "sin_stock",
     "detalle": "agotado en la tienda"
    },
    {
-    "titulo": "Maison Alhambra Pacific Blue EDP 80 ML (U)",
+    "titulo": "Giorgio Armani Acqua Di Gio Profondo Set 100 Ml + 15 Ml Recargable/Refill 2025 EDP (H)",
     "tienda": "Elite Perfumes",
-    "motivo": "sin_stock",
-    "detalle": "agotado en la tienda"
-   },
-   {
-    "titulo": "Perfume Chanel Allure EDT Mujer botella 100 ml",
-    "tienda": "Zona Perfumes",
-    "motivo": "sin_stock",
-    "detalle": "agotado en la tienda"
-   },
-   {
-    "titulo": "Perfume Jesus del Pozo Halloween Blossom EDT Mujer botella 100 ml tester",
-    "tienda": "Zona Perfumes",
-    "motivo": "sin_stock",
-    "detalle": "agotado en la tienda"
-   },
-   {
-    "titulo": "Perfume Salvatore Ferragamo Uomo Signature EDP Hombre botella 100 ml",
-    "tienda": "Zona Perfumes",
-    "motivo": "sin_stock",
-    "detalle": "agotado en la tienda"
+    "motivo": "stock_dudoso",
+    "detalle": "la página no permite confirmarlo",
+    "muestra": "fa) [Armaf](https://www.eliteperfumes.cl/search?options[prefix]=last&q=Armaf) 1 / de 2 Cargando... Oferta Exclusiva Online [Giorgio Armani](/collections/giorgio-armani) | SKU: 3614274692495 # Giorgio Armani Acqua Di Gio Profondo Set 100 Ml + 15 Ml Recargable/Refill 2025 EDP (H) **$108.990** Precio unitario / **Agotado** Impuestos incluidos. [Los gastos de envío](/policies/shipping-policy) se calcularán al momento de pagar. **Disponibilidad:** * internet: 24 * bodega tester metro tobalaba: 0 * costanera center: 0 * marina arauco: 6 * metro tobalaba: 0 * mall plaza oeste: 0 * ma"
    },
    {
     "titulo": "Gentleman Society Eau de Parfum Ambrée 12.5 ml - Givenchy",
     "tienda": "Dperfumes",
     "motivo": "formato",
     "detalle": "12.5 ml"
-   },
-   {
-    "titulo": "Valentina Eau de Parfum 80 ml - Valentino",
-    "tienda": "Dperfumes",
-    "motivo": "sin_stock",
-    "detalle": "agotado en la tienda"
-   },
-   {
-    "titulo": "Acqua di Giò pour Homme Eau de Parfum 125 ml - Giorgio Armani",
-    "tienda": "Dperfumes",
-    "motivo": "sin_stock",
-    "detalle": "agotado en la tienda"
-   },
-   {
-    "titulo": "Nuit d'Issey Eau de Toilette 125 ml - Issey Miyake",
-    "tienda": "Dperfumes",
-    "motivo": "sin_stock",
-    "detalle": "agotado en la tienda"
    },
    {
     "titulo": "Bombshell Eau de Parfum Travel Spray 7 ml - Victoria's Secret",
@@ -107,10 +76,49 @@
     "detalle": "«miniaturas»"
    },
    {
+    "titulo": "White Suede Eau de Parfum 100 ml - Tom Ford",
+    "tienda": "Dperfumes",
+    "motivo": "sin_stock",
+    "detalle": "agotado en la tienda"
+   },
+   {
+    "titulo": "Noir Extreme Parfum 100 ml - Tom Ford",
+    "tienda": "Dperfumes",
+    "motivo": "sin_stock",
+    "detalle": "agotado en la tienda"
+   },
+   {
     "titulo": "Audífonos Bose QuietComfort Ultra Over Ear Noise Cancelling Audio Espacial - Negro",
     "tienda": "Bestmart",
     "motivo": "sin_stock",
-    "detalle": "agotado en la tienda"
+    "detalle": "agotado en la tienda",
+    "muestra": "en Earbuds True Wireless IPX4 – Moonlight Grey - Bestmart](https://bestmart.cl/cdn/shop/files/audifonos-bose-ultra-open-earbuds-true-wireless-ipx4-moonlight-grey-2734366.jpg?v=1779833771&width=1500) # Audífonos Bose QuietComfort Ultra Over Ear Noise Cancelling Audio Espacial - Negro 3 cuotas de $126.663 con crédito sin interés 6 cuotas de $63.332 con crédito sin interés Si estás en alguna de [**estas comunas**](https://cdn.shopify.com/s/files/1/0112/1743/6730/files/Captura_de_Pantalla_2022-08-02_a_la_s_10.10.50.png?v=1659449883) de Santiago y compras dentro de **12 h · 04 min · 43 s** elig"
+   },
+   {
+    "titulo": "perfume-lattafa-hayaati-unisex-edp-100-ml-mpm10000410932",
+    "tienda": "Ripley",
+    "motivo": "ilegible",
+    "detalle": "no se reconoció el precio",
+    "muestra": "o Gratis en compras sobre $19.990 en miles de productos en categorías Vestuario, Calzado, Zapatillas, Juguetería y Belleza en App Ripley. Tope descuento $4.000. Finaliza el 31 de Diciembre. LATTAFA # PERFUME LATTAFA HAYAATI UNISEX EDP 100 ML Código de producto: 10058519 Vendido por:[MILAN PERFUMES](https://simple.ripley.cl/tienda/milan-perfumes-2464) [RALPH LAURENBIG PONY NO. 2 MUJER (ROSADO) EDT 100ML $39.990$31.990$27.990Patrocinado](https://simple.ripley.cl/big-pony-no-2-mujer-rosado-edt-100ml-mpm10003330446) ## Especificaciones | | | |---|---| | Marca | LATTAFA | | Tipo de Product"
+   },
+   {
+    "titulo": "naseem-rehan-aqua-perfume-unisex-80-ml-sin-alcohol-u",
+    "tienda": "Elite Perfumes",
+    "motivo": "ilegible",
+    "detalle": "no se reconoció el precio",
+    "muestra": "[Naseem](https://www.eliteperfumes.cl/collections/naseem)| SKU: 6295253049829 # Naseem Rehan Aqua Parfum 80 ML Sin Alcohol (U) **Agotado** 💻 Precio exclusivo web. En nuestras tiendas físicas el valor puede ser distinto. ### **Stock en Tienda** ▾ - bodega paris: 0 - internet: 9 - bodega segundas: 0 - bodega tester metro tobalaba: 0 - bodega testers mall del centro: 0 - bodega testers mall del centro1: 0 - bodega testers outlet leones: 0 - bodega testers u de chile: 0 - b"
+   },
+   {
+    "titulo": "mykonos-mykonos-penthouse-edp-100-ml-u",
+    "tienda": "Elite Perfumes",
+    "motivo": "ilegible",
+    "detalle": "no se reconoció el precio"
+   },
+   {
+    "titulo": "lancome-la-vie-est-belle-edp-100-ml-m",
+    "tienda": "Elite Perfumes",
+    "motivo": "ilegible",
+    "detalle": "no se reconoció el precio"
    }
   ],
   "por_tienda": {
@@ -121,15 +129,18 @@
     "leidos": 8
    },
    "Dperfumes": {
-    "leidos": 10,
+    "leidos": 30,
     "formato": 9,
-    "sin_stock": 22
+    "sin_stock": 2
    },
    "Elite Perfumes": {
-    "sin_stock": 11
+    "leidos": 8,
+    "sin_stock": 2,
+    "stock_dudoso": 1,
+    "ilegible": 7
    },
    "Falabella": {
-    "leidos": 2
+    "leidos": 8
    },
    "MyShop": {
     "leidos": 11
@@ -141,31 +152,32 @@
     "leidos": 7
    },
    "Paris": {
-    "leidos": 4
+    "leidos": 10
    },
    "Ripley": {
-    "leidos": 16
+    "leidos": 18,
+    "ilegible": 1
    },
    "Silk Perfumes": {
-    "sin_stock": 30
-   },
-   "Zona Perfumes": {
-    "sin_stock": 7
+    "leidos": 4,
+    "stock_dudoso": 29
    },
    "adidas": {
     "leidos": 1
    }
   },
   "avisos": [
-   "Zona Perfumes no acepta lectura directa hoy; se usa Tavily",
    "Paris no acepta lectura directa hoy; se usa Tavily",
+   "Zona Perfumes no acepta lectura directa hoy; se usa Tavily",
    "Silk Perfumes no acepta lectura directa hoy; se usa Tavily",
    "Elite Perfumes no acepta lectura directa hoy; se usa Tavily",
-   "Bestmart no acepta lectura directa hoy; se usa Tavily",
    "Perfumisimo no acepta lectura directa hoy; se usa Tavily",
-   "283 fichas quedaron para mañana por el tope de créditos"
+   "Bestmart no acepta lectura directa hoy; se usa Tavily",
+   "293 fichas quedaron para mañana por el tope de créditos"
   ]
  },
  "ofertas": [
-
+{"id":"dperfumes-088f233bb2","titulo":"Gucci Bloom Eau de Parfum 100 ml - Gucci","categoria":"perfumes","url":"https://dperfumes.cl/gucci-bloom-edp-100-ml-gucci","imagen":"https://dperfumes.cl/wp-content/uploads/2022/06/gucci-bloom-eau-de-parfum-100-ml-gucci.webp","tienda":{"id":"dperfumes","nombre":"Dperfumes"},"vendedor":{"nombre":"Dperfumes","oficial":true},"precio":{"actual":109200,"medio":"unico","tarjeta":null,"tachado":182000},"referencia":{"valor":182990,"fuente":"solotodo","tiendas":1},"descuento_real":40.3,"descuento_anunciado":40.0,"oferta_real":false,"posible_inflado":false,"exceso_tachado":null,"verificaciones":["Bajo referencia SoloTodo"],"perfume":{"ml":100,"concentracion":"EDP","tester":false,"estuche":false,"precio_100ml":109200}},
+{"id":"silk-e0e42dac2f","titulo":"Armaf Club De Nuit Woman EDP 105 ml","categoria":"perfumes","url":"https://silkperfumes.cl/products/club-de-nuit-women-edp-105ml-armf4","imagen":null,"tienda":{"id":"silk","nombre":"Silk Perfumes"},"vendedor":{"nombre":"Silk Perfumes","oficial":true},"precio":{"actual":25990,"medio":"unico","tarjeta":null,"tachado":54990},"referencia":{"valor":26390,"fuente":"solotodo","tiendas":3},"descuento_real":1.5,"descuento_anunciado":52.7,"oferta_real":false,"posible_inflado":true,"exceso_tachado":108,"verificaciones":[],"perfume":{"ml":105,"concentracion":"EDP","tester":false,"estuche":false,"precio_100ml":24752}},
+{"id":"elite-c50410ca42","titulo":"Sabrina Carpenter Sweet Tooth EDP 30ML (M)","categoria":"perfumes","url":"https://www.eliteperfumes.cl/products/sabrina-carpenter-sweettooth-edp-30ml-m","imagen":null,"tienda":{"id":"elite","nombre":"Elite Perfumes"},"vendedor":{"nombre":"Elite Perfumes","oficial":true},"precio":{"actual":28990,"medio":"unico","tarjeta":null,"tachado":48990},"referencia":{"valor":23990,"fuente":"solotodo","tiendas":2},"descuento_real":-20.8,"descuento_anunciado":40.8,"oferta_real":false,"posible_inflado":true,"exceso_tachado":104,"verificaciones":[],"perfume":{"ml":30,"concentracion":"EDP","tester":false,"estuche":false,"precio_100ml":96633}}
 ]}
