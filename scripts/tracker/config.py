@@ -10,8 +10,9 @@ DIAS_HISTORIAL = 30          # ventana de la mediana histórica
 MIN_DIAS_HISTORIAL = 7       # con menos días manda la referencia de mercado, si existe
 MIN_OTRAS_TIENDAS = 2        # una sola tienda "de comparación" también podría estar inflada
 DIAS_VIGENCIA_COMPARACION = 7  # antigüedad máxima del precio de otra tienda para comparar
-UMBRAL_OFERTA_REAL = 50.0    # % para la etiqueta "Oferta Real ≥50%"
-UMBRAL_PUBLICACION = 40.0    # % mínimo que llega a deals.json (primer filtro de la web)
+UMBRAL_OFERTA_REAL = 50.0    # % para «Súper ofertas» y la etiqueta "Oferta Real ≥50%"
+UMBRAL_PUBLICACION = 25.0    # % mínimo que llega a deals.json (sección «Ofertas»)
+ANUNCIO_MINIMO = 40.0        # % que debe prometer una tienda para mostrar su tachado inflado
 EXCESO_TACHADO = 1.35        # tachado > referencia × 1,35 → "Posible precio inflado"
 ML_MINIMO = 15               # bajo esto es decant/miniatura aunque el título no lo diga
 

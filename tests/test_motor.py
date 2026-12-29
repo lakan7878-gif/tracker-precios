@@ -47,6 +47,16 @@ class Referencia(Base):
         [o] = self.evaluar()["ofertas"]
         self.assertEqual((o["descuento_real"], o["oferta_real"]), (49.9, False))
 
+    def test_se_publica_desde_25(self):
+        self.pasado(100000, 10)
+        self.ver(obs(precio=75000))
+        r = self.evaluar()
+        self.assertEqual((r["ofertas"][0]["descuento_real"], r["ofertas"][0]["oferta_real"]), (25.0, False))
+        self.assertEqual(r["resumen"]["desde"], "2026-12-19")
+        self.ver(obs(precio=75100))
+        r = self.evaluar()
+        self.assertEqual((r["ofertas"], r["resumen"]["filtrados"]["bajo_umbral"]), ([], 1))
+
     def test_el_precio_de_hoy_no_altera_su_referencia(self):
         self.pasado(100000, 7)
         self.ver(obs(precio=40000))

@@ -18,7 +18,7 @@ MOTIVOS = {
     "sin_volumen": "Perfumes sin volumen identificable",
     "sin_stock": "Sin stock",
     "sin_referencia": "Todavía sin precio de referencia",
-    "bajo_umbral": "Descuento real menor a 40%",
+    "bajo_umbral": "Descuento real menor a 25%",
 }
 
 
@@ -200,7 +200,7 @@ def evaluar(historial: dict, mercado: dict, hoy: date, excluidos: list[dict] | N
         real = descuento(ref["valor"], precio)
         anunciado = descuento(tachado, precio) if tachado else None
         inflado = bool(tachado and tachado > ref["valor"] * c.EXCESO_TACHADO)
-        promete = inflado and anunciado >= c.UMBRAL_PUBLICACION
+        promete = inflado and anunciado >= c.ANUNCIO_MINIMO
         if real < c.UMBRAL_PUBLICACION and not promete:
             conteo["bajo_umbral"] += 1
             continue
@@ -227,6 +227,7 @@ def evaluar(historial: dict, mercado: dict, hoy: date, excluidos: list[dict] | N
         "version": 1, "demo": historial["demo"], "actualizado": historial["actualizado"],
         "resumen": {
             "revisados": revisados,
+            "desde": min((p["obs"][0]["f"] for p in historial["productos"].values()), default=None),
             "ofertas_reales": sum(o["oferta_real"] for o in ofertas),
             "posibles_inflados": sum(o["posible_inflado"] for o in ofertas),
             "filtrados": {k: conteo[k] for k in MOTIVOS},

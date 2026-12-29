@@ -74,7 +74,10 @@
 
       <section class="resultados" id="resultados" tabindex="-1" aria-labelledby="titulo-resultados">
         <div class="resultados__cabeza">
-          <h2 id="titulo-resultados" aria-live="polite">Cargando ofertas…</h2>
+          <div>
+            <h2 id="titulo-resultados" aria-live="polite">Cargando ofertas…</h2>
+            <p class="subtitulo" id="subtitulo-resultados"></p>
+          </div>
           <label class="orden">Ordenar por
             <select id="orden">
               <option value="descuento">Mayor descuento real</option>
@@ -85,9 +88,14 @@
         </div>
         <div class="ocultos" id="ocultos"></div>
         <div class="grilla" id="grilla"></div>
-        <section class="inflados" id="inflados" hidden>
+        <section class="seccion" id="ofertas" aria-labelledby="titulo-ofertas" hidden>
+          <h2 id="titulo-ofertas"></h2>
+          <p class="subtitulo" id="subtitulo-ofertas"></p>
+          <div class="grilla" id="grilla-ofertas"></div>
+        </section>
+        <section class="seccion" id="inflados" hidden>
           <h2>Posibles precios inflados</h2>
-          <p>La tienda anuncia una gran rebaja, pero el precio tachado está muy por encima de lo que el producto cuesta habitualmente.</p>
+          <p class="subtitulo">La tienda anuncia una gran rebaja, pero el precio tachado está muy por encima de lo que el producto cuesta habitualmente.</p>
           <div class="grilla" id="grilla-inflados"></div>
         </section>
       </section>

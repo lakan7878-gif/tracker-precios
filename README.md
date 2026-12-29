@@ -1,8 +1,8 @@
 # Tracker Precios Chile
 
-Sitio estático que muestra productos con **50% o más de descuento real**: medido contra el precio habitual del producto, no contra el precio tachado que publica la tienda. Se actualiza solo una vez al día con GitHub Actions. No usa LLM ni servidores.
+Sitio estático que muestra **súper ofertas** (50% o más de descuento real) y **ofertas** (desde 25%). El descuento está medido contra el precio habitual del producto, no contra el precio tachado que publica la tienda. Se actualiza solo una vez al día con GitHub Actions. No usa LLM ni servidores.
 
-> El repositorio trae **datos de prueba con precios inventados**. La primera actualización los reemplaza. Conviene correrla antes de compartir el enlace.
+> Durante la primera semana aparecen pocas ofertas: muchos productos todavía no tienen historial ni otra tienda con la cual compararse.
 
 ## Puesta en marcha
 
@@ -20,7 +20,8 @@ La primera semana habrá pocas ofertas, y es lo correcto. Un producto solo se pu
 | Regla | Detalle |
 | --- | --- |
 | Precio de referencia | Mediana de los últimos 30 días, sin contar el de hoy. Con menos de 7 días de datos se usa el precio más bajo de otras tiendas en SoloTodo; si no hay, la mediana de al menos 2 tiendas objetivo; si tampoco hay, el historial corto. |
-| Oferta Real ≥50% | `(referencia − precio) / referencia × 100` igual o mayor a 50. |
+| Súper ofertas | `(referencia − precio) / referencia × 100` igual o mayor a 50. Llevan la etiqueta «Oferta Real ≥50%». |
+| Ofertas | El mismo cálculo, entre 25 y 49,9. |
 | Posible precio inflado | El tachado supera la referencia en más de 35%. |
 | Sin referencia | No se publica. El tachado de la tienda nunca se usa como referencia. |
 | Reacondicionados y usados | Se bloquean por título, URL, condición o descripción. Es estricto: una descripción que diga «puede ser usado a diario» también bloquea el producto. |

@@ -1,5 +1,5 @@
 import { grafico } from "./grafico.js";
-import { clp, fechaCorta, guardado, guardar, h, num, pct, plural, urlSegura } from "./util.js";
+import { clp, dia, fechaCorta, guardado, guardar, h, num, pct, plural, urlSegura } from "./util.js";
 
 const $ = (id) => document.getElementById(id);
 const CATEGORIAS = { todos: "Todos", perfumes: "Perfumes", electronica: "Electrónica", ropa: "Ropa y calzado" };
@@ -10,13 +10,15 @@ const MOTIVOS = {
   sin_volumen: "Perfumes sin volumen identificable",
   sin_stock: "Sin stock",
   sin_referencia: "Todavía sin precio de referencia",
-  bajo_umbral: "Con descuento real menor a 40%",
+  bajo_umbral: "Con descuento real menor a 25%",
 };
-const INICIAL = { categoria: "todos", tiendas: [], minimo: 50, ocultarInflados: true, incluirTesters: false, soloTransferencia: false, orden: "descuento", lista: "ofertas" };
+const MINIMOS = [25, 40, 50, 60];
+const SUPER = 50;
+const INICIAL = { categoria: "todos", tiendas: [], minimo: 25, ocultarInflados: true, incluirTesters: false, soloTransferencia: false, orden: "descuento", lista: "ofertas" };
 
 let datos = null;
 let historial = null;
-const filtros = { ...INICIAL, ...guardado("tpc.filtros", {}), lista: "ofertas" };
+const filtros = { ...INICIAL, ...guardado("tpc.filtros.v2", {}), lista: "ofertas" };
 const favoritos = new Set(guardado("tpc.favoritos", []));
 const descartados = new Set(guardado("tpc.descartados", []));
 
@@ -80,7 +82,7 @@ function cambiar(cambios) {
     const disponibles = tiendasDelRubro().map((t) => t.id);
     filtros.tiendas = filtros.tiendas.filter((t) => disponibles.includes(t));
   }
-  guardar("tpc.filtros", filtros);
+  guardar("tpc.filtros.v2", filtros);
   pintar();
 }
 
@@ -251,7 +253,7 @@ function botones(contenedor, opciones, activo, alElegir) {
 
 function pintarFiltros() {
   botones($("categorias"), Object.entries(CATEGORIAS), (v) => v === filtros.categoria, (categoria) => cambiar({ categoria }));
-  botones($("minimos"), [40, 50, 60].map((n) => [n, `≥${n}%`]), (v) => v === filtros.minimo, (minimo) => cambiar({ minimo }));
+  botones($("minimos"), MINIMOS.map((n) => [n, `≥${n}%`]), (v) => v === filtros.minimo, (minimo) => cambiar({ minimo }));
   botones($("tiendas"), [["", "Todas"], ...tiendasDelRubro().map((t) => [t.id, t.nombre])],
     (v) => (v ? filtros.tiendas.includes(v) : !filtros.tiendas.length),
     (v) => cambiar({ tiendas: !v ? [] : filtros.tiendas.includes(v) ? filtros.tiendas.filter((t) => t !== v) : [...filtros.tiendas, v] }));
@@ -271,17 +273,29 @@ function pintarFiltros() {
 function vacio() {
   if (filtros.lista === "favoritos") return ["Todavía no guardas favoritos", "Toca la estrella de un producto para encontrarlo aquí.", "Ver ofertas", { lista: "ofertas" }];
   if (filtros.lista === "descartados") return ["No has descartado productos", "Los que descartes con la equis quedan aquí y puedes restaurarlos.", "Ver ofertas", { lista: "ofertas" }];
-  if (filtros.minimo > 40) return [`Ninguna oferta llega a ${filtros.minimo}% real con estos filtros`, "Los descuentos de esta magnitud son escasos cuando se miden contra el precio habitual.", "Ver desde 40%", { minimo: 40, tiendas: [] }];
+  if (filtros.minimo > MINIMOS[0]) return [`Ninguna oferta llega a ${filtros.minimo}% real con estos filtros`, inicioDelSeguimiento() ?? "Los descuentos de esta magnitud son escasos cuando se miden contra el precio habitual.", `Ver desde ${MINIMOS[0]}%`, { minimo: MINIMOS[0], tiendas: [] }];
+  if (!datos.ofertas.length) return ["Hoy no hay ofertas que podamos comprobar", inicioDelSeguimiento() ?? "Ningún producto revisado está 25% o más bajo su precio habitual."];
   return ["No hay ofertas con estos filtros", "Prueba con otra categoría o tienda.", "Restablecer filtros", { ...INICIAL, tiendas: [] }];
+}
+
+/** Durante la primera semana casi no hay ofertas porque falta historial: se dice, para que no parezca una falla. */
+function inicioDelSeguimiento() {
+  const { desde, filtrados } = datos.resumen;
+  if (datos.demo || !desde || (new Date(datos.actualizado) - dia(desde)) / 864e5 >= 7) return null;
+  const inicio = dia(desde).toLocaleDateString("es-CL", { day: "numeric", month: "long" });
+  return `Empezamos a seguir precios el ${inicio} y ${plural(filtrados.sin_referencia, "producto todavía no tiene", "productos todavía no tienen")} con qué compararse. Las ofertas irán apareciendo durante la primera semana.`;
 }
 
 function pintar() {
   pintarFiltros();
   const { visibles, inflados, ocultos } = clasificar();
+  const enOfertas = filtros.lista === "ofertas";
   const n = visibles.length;
-  $("titulo-resultados").textContent = filtros.lista === "ofertas"
-    ? `${plural(n, "oferta", "ofertas")} con ${filtros.minimo}% o más de descuento real`
+  const superOfertas = enOfertas ? visibles.filter((o) => o.oferta_real) : visibles;
+  const ofertas = enOfertas ? visibles.filter((o) => !o.oferta_real) : [];
+  $("titulo-resultados").textContent = enOfertas ? plural(superOfertas.length, "súper oferta", "súper ofertas")
     : filtros.lista === "favoritos" ? plural(n, "favorito", "favoritos") : plural(n, "descartado", "descartados");
+  $("subtitulo-resultados").textContent = enOfertas ? `${Math.max(SUPER, filtros.minimo)}% o más bajo su precio habitual` : "";
 
   $("ocultos").replaceChildren(...[
     ocultos.inflados && h("span", {}, `${plural(ocultos.inflados, "oculto", "ocultos")} por posible precio inflado. `,
@@ -290,11 +304,16 @@ function pintar() {
       h("button.enlace", { type: "button", onclick: () => cambiar({ incluirTesters: true }) }, "Incluir")),
   ].filter(Boolean));
 
-  if (n) $("grilla").replaceChildren(...ordenar(visibles).map(tarjeta));
+  if (superOfertas.length) $("grilla").replaceChildren(...ordenar(superOfertas).map(tarjeta));
+  else if (n) $("grilla").replaceChildren(h("p.nota", {}, `Hoy ningún producto llega a ${SUPER}% real con estos filtros. Más abajo están los que bajaron menos.`));
   else {
     const [titulo, texto, accion, cambios] = vacio();
-    $("grilla").replaceChildren(h("div.vacio", {}, h("h3", {}, titulo), h("p", {}, texto), h("button.boton", { type: "button", onclick: () => cambiar(cambios) }, accion)));
+    $("grilla").replaceChildren(h("div.vacio", {}, h("h3", {}, titulo), h("p", {}, texto), accion && h("button.boton", { type: "button", onclick: () => cambiar(cambios) }, accion)));
   }
+  $("ofertas").hidden = !ofertas.length;
+  $("titulo-ofertas").textContent = plural(ofertas.length, "oferta", "ofertas");
+  $("subtitulo-ofertas").textContent = `Entre ${filtros.minimo}% y ${SUPER - 1}% bajo su precio habitual`;
+  $("grilla-ofertas").replaceChildren(...ordenar(ofertas).map(tarjeta));
   $("inflados").hidden = !inflados.length;
   $("grilla-inflados").replaceChildren(...ordenar(inflados).map(tarjeta));
 }
