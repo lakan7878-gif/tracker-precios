@@ -17,6 +17,8 @@ MOTIVOS = {
     "formato": "Decants, muestras y otros formatos de perfume",
     "sin_volumen": "Perfumes sin volumen identificable",
     "sin_stock": "Sin stock",
+    "stock_dudoso": "Stock sin confirmar",
+    "ilegible": "Precio no legible",
     "sin_referencia": "Todavía sin precio de referencia",
     "bajo_umbral": "Descuento real menor a 25%",
 }
@@ -46,6 +48,8 @@ def excluir(o: Observacion) -> tuple[str, str] | None:
             return "formato", f"{atr['ml']} ml"
         if not atr["ml"] and not atr["estuche"]:
             return "sin_volumen", "el título no indica ml"
+    if o.disponible is None:
+        return "stock_dudoso", "la página no permite confirmarlo"
     if not o.disponible:
         return "sin_stock", "agotado en la tienda"
     return None
@@ -156,12 +160,13 @@ def _verificaciones(p: dict, precio: int, ref: dict, mercado: dict, hoy: date) -
 
 
 def _ejemplos(excluidos: list[dict]) -> list[dict]:
-    """Hasta 3 por tienda y motivo, para que una sola tienda no llene la lista."""
+    """Hasta 3 por tienda y motivo, para que una sola tienda no llene la lista. El primero lleva su muestra."""
     vistos, salida = Counter(), []
     for e in excluidos:
         vistos[e["tienda"], e["motivo"]] += 1
-        if vistos[e["tienda"], e["motivo"]] <= 3:
-            salida.append(e)
+        n = vistos[e["tienda"], e["motivo"]]
+        if n <= 3:
+            salida.append({k: v for k, v in e.items() if k != "muestra" or (v and n == 1)})
     return salida[:60]
 
 

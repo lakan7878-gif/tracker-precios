@@ -9,6 +9,8 @@ const MOTIVOS = {
   formato: "Decants, muestras y otros formatos de perfume",
   sin_volumen: "Perfumes sin volumen identificable",
   sin_stock: "Sin stock",
+  stock_dudoso: "Con stock que no se pudo confirmar",
+  ilegible: "Con precio que no se pudo leer",
   sin_referencia: "Todavía sin precio de referencia",
   bajo_umbral: "Con descuento real menor a 25%",
 };

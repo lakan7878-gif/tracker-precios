@@ -24,7 +24,7 @@ class Observacion:
     precio_tarjeta: int | None = None  # con otros medios de pago, si es distinto
     tachado: int | None = None
     dual: bool = False               # la ficha distingue transferencia de tarjeta
-    disponible: bool = True
+    disponible: bool | None = True   # None = la página no permite confirmarlo
     condicion: str = ""
     descripcion: str = ""
     vendedor: str | None = None
@@ -220,7 +220,7 @@ def leer_html(t: Tienda, url: str, pagina: str, categoria: str) -> list[Observac
     if len(set(precios)) > 1 and not p["tachado"]:
         p["tachado"] = max(precios)
     estados = [str(o.get("availability") or "") for o in ofertas if o.get("availability")]
-    disponible = not estados or any(re.search(r"InStock|LimitedAvailability|PreOrder", e) for e in estados)
+    disponible = not estados or any(re.search(r"InStock|LimitedAvailability|PreOrder|BackOrder", e) for e in estados)
     m = re.search(r"Vendido por:? ([\wÁÉÍÓÚÑáéíóúñ&.\- ]{2,40}?)(?= SKU| C[óo]d| \d| Despach|$)", texto)
     return [Observacion(ficha=ficha, titulo=titulo, disponible=disponible, **p, **base,
                         **_vendedor(t, m.group(1) if m else None))]
@@ -299,7 +299,10 @@ _ENLACE = re.compile(r"!?\[((?:[^\[\]]|\[[^\]]*\])*)\]\(([^)\s]*)[^)]*\)")
 _OTROS_PRODUCTOS = re.compile(r"patrocinad|relacionad|recomendad|tambi[eé]n te|te puede|similares|"
                               r"vistos recientemente|otros clientes|completa tu", re.I)
 _BOTON_COMPRA = re.compile(r"(?:agregar|anadir|sumar) al (?:carrito|carro|bolso|bolsa)|comprar ahora")
-_AGOTADO = re.compile(r"\bagotad[oa]\b|\bsin stock\b|\bno disponible\b")
+_AGOTADO = re.compile(r"\bagotad[oa]\b|\bsin stock\b|\bsin existencias\b|\bno disponible\b")
+_EN_STOCK = re.compile(r"\ben stock\b|\bultim[oa]s? disponibles?\b|\bdisponible a pedido\b|\bsolo quedan? \d|"
+                       r"\bdisponibles \W?\d|" + _BOTON_COMPRA.pattern)
+_AGOTADO_OCULTO = ("silk", "elite")    # su plantilla trae «Agotado» escondido en todas las fichas
 
 
 def titulo_limpio(t: Tienda, titulo: str) -> str:
@@ -325,6 +328,30 @@ def _zona_del_producto(t: Tienda, ficha: str, texto: str, titulo: str) -> str | 
     return _ENLACE.sub(r"\1", zona)
 
 
+def _stock(t: Tienda, texto: str, titulo: str, zona: str) -> bool | None:
+    cerca = plano(zona[:1500])
+    if t.id in _AGOTADO_OCULTO:
+        # La etiqueta visible va entre el SKU y el título: «SKU: X Agotado -60% Título» o «SKU: X -55% Título».
+        # Solo se cree en «disponible» si ahí aparece el descuento: prueba que el texto conserva las etiquetas.
+        nombre = r"\W+".join(re.escape(x) for x in titulo.split()[:3])
+        for m in re.finditer(rf"\bSKU\b(.{{0,400}}?){nombre}", texto, re.S | re.I):
+            if _AGOTADO.search(plano(m.group(1))):
+                return False
+            if re.search(r"\d\s?%", m.group(1)):
+                return True
+        return True if _BOTON_COMPRA.search(cerca) else None
+    # Dperfumes informa aparte el local físico; aquí importa si se puede comprar en línea.
+    cerca = re.sub(r"stock tienda fisica\W*(?:agotado|sin stock)", " ", cerca)
+    si, no = _EN_STOCK.search(cerca), _AGOTADO.search(cerca)
+    return not no or bool(si and si.start() < no.start())
+
+
+def muestra(texto: str, titulo: str) -> str:
+    """Trozo del texto recibido, para entender después por qué una ficha no se pudo leer."""
+    desde = _posicion_titulo(texto, titulo) or 0
+    return limpiar(texto[max(0, desde - 200):desde + 400])
+
+
 def _botellas(t: Tienda, zona: str) -> list[dict] | None:
     """Zona Perfumes ofrece decants y botella en la misma ficha; el precio principal es el del decant."""
     if t.id != "zona":
@@ -332,7 +359,9 @@ def _botellas(t: Tienda, zona: str) -> list[dict] | None:
     salida = []
     for m in re.finditer(r"botella\s+(\d{2,3})\s*ml(\s+tester)?([^$]{0,60})(\$\s?[\d.]+)?", re.sub(r"[*|_#]", " ", zona), re.I):
         precio = a_clp(m.group(4)) if m.group(4) else None
-        agotada = bool(_AGOTADO.search(plano(m.group(3)))) or not precio
+        agotada = bool(_AGOTADO.search(plano(m.group(3))))
+        if not precio and not agotada:
+            continue        # solo la nombra (un menú, otro producto): no dice su precio ni su stock
         nombre = f"botella {m.group(1)} ml{' tester' if m.group(2) else ''}"
         if nombre not in {b["nombre"] for b in salida}:
             salida.append({"nombre": nombre, "precio": precio or PRECIO_MIN, "disponible": not agotada})
@@ -357,11 +386,9 @@ def leer_markdown(t: Tienda, url: str, titulo: str, texto: str, categoria: str) 
     if not p:
         return []
     cerca = zona[:1500]
-    # Shopify deja «está agotado» oculto en todas las fichas: manda el botón de compra.
-    agotado = _AGOTADO.search(plano(cerca)) and not _BOTON_COMPRA.search(plano(cerca))
     v = re.search(r"Vendido por:?\s*\**([^\n*|]{2,40})", cerca, re.I)
     return [Observacion(tienda=t.id, ficha=ficha, url=url, titulo=titulo, categoria=categoria,
-                        disponible=not agotado, descripcion=limpiar(cerca[:600]), **p,
+                        disponible=_stock(t, texto, titulo, zona), descripcion=limpiar(cerca[:600]), **p,
                         **_vendedor(t, v.group(1) if v else None))]
 
 

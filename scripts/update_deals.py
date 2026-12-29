@@ -18,7 +18,7 @@ from datetime import date, datetime, timedelta, timezone
 from tracker import config as c
 from tracker.archivos import cargar_historial, guardar_historial, guardar_ofertas
 from tracker.fuentes import ErrorTavily, LectorDirecto, SinPresupuesto, SoloTodo, Tavily, pedir
-from tracker.lectores import (Observacion, enlaces_a_fichas, leer_html, leer_markdown, leer_solotodo, leer_vtex,
+from tracker.lectores import (Observacion, enlaces_a_fichas, leer_html, leer_markdown, leer_solotodo, leer_vtex, muestra,
                               tienda_de_url)
 from tracker.motor import categoria_real, evaluar, excluir, id_producto, podar, registrar
 from tracker.normalizar import atributos_perfume, clave_perfume, consulta_perfume
@@ -52,6 +52,8 @@ class Corrida:
         self.solotodo_ids: dict[int, None] = {}
         self.excluidos: dict[tuple[str, str], dict] = {}
         self.vistos_hoy: set[str] = set()
+        self.de_tavily: set[str] = set()      # leídos de una copia, que puede tener horas
+        self.muestras: dict[tuple[str, str], str] = {}
         self.avisos: list[str] = []
 
     # 1. Descubrir ----------------------------------------------------------
@@ -87,6 +89,7 @@ class Corrida:
         if fresco:      # un texto viejo sirve para descubrir la ficha, no para informar su precio
             for o in leer_markdown(t, url, r.get("title") or "", texto, categoria):
                 self.respaldo[(t.id, ficha)] = o
+                self.muestras[(o.tienda, o.ficha)] = muestra(texto, o.titulo)
 
     def _anotar(self, t: c.Tienda, url: str, categoria: str) -> None:
         self.pendientes.setdefault(t.id, {}).setdefault(t.identificar(url), (url, categoria))
@@ -122,7 +125,7 @@ class Corrida:
             self._registrar(observaciones)
             for t, ficha, url, categoria in sin_leer:
                 if (t.id, ficha) in self.respaldo:
-                    self._registrar([self.respaldo[(t.id, ficha)]])
+                    self._registrar([self.respaldo[(t.id, ficha)]], tavily=True)
                 else:
                     faltantes.append((t, url, categoria))
         self._extraer(faltantes)
@@ -162,25 +165,42 @@ class Corrida:
                 return
             for r in paginas:
                 t = tienda_de_url(r.get("url") or "")
-                if t:
-                    self._registrar(leer_markdown(t, r["url"], "", r.get("raw_content") or "",
-                                                  categorias.get(r["url"], t.rubros[0])))
+                if not t:
+                    continue
+                texto = r.get("raw_content") or ""
+                leidas = leer_markdown(t, r["url"], "", texto, categorias.get(r["url"], t.rubros[0]))
+                for o in leidas:
+                    self.muestras[(o.tienda, o.ficha)] = muestra(texto, o.titulo)
+                self._registrar(leidas, tavily=True)
+                if not leidas:
+                    self.excluidos[(t.id, t.identificar(r["url"]) or r["url"])] = {
+                        "titulo": r["url"].split("?")[0].rstrip("/").split("/")[-1], "tienda": t.nombre,
+                        "motivo": "ilegible", "detalle": "no se reconoció el precio", "muestra": muestra(texto, "")}
 
-    def _registrar(self, observaciones: list[Observacion]) -> None:
+    def _registrar(self, observaciones: list[Observacion], tavily: bool = False, corrige: bool = False) -> None:
+        """`corrige`: SoloTodo lee las tiendas varias veces al día, así que manda sobre una copia de Tavily."""
         for o in observaciones:
             categoria = categoria_real(o)
             pid = id_producto(o)
-            if not categoria or pid in self.vistos_hoy:
+            corregir = corrige and pid in self.de_tavily
+            if not categoria or (pid in self.vistos_hoy and not corregir):
                 continue
+            if corregir and self.h["productos"][pid]["obs"][-1]["p"] == o.precio and not excluir(o):
+                continue        # coinciden: se conserva la lectura de la ficha, que trae el tachado
             o.categoria = categoria
             motivo = excluir(o)
             if motivo:
                 self.excluidos[(o.tienda, o.ficha)] = {
                     "titulo": o.titulo, "tienda": c.TIENDAS[o.tienda].nombre,
-                    "motivo": motivo[0], "detalle": motivo[1]}
+                    "motivo": motivo[0], "detalle": motivo[1], "muestra": self.muestras.get((o.tienda, o.ficha))}
+                if corregir:
+                    self.vistos_hoy.discard(pid)
+                    del self.h["productos"][pid]
                 continue
             registrar(self.h, o, self.hoy)
             self.vistos_hoy.add(pid)
+            self.excluidos.pop((o.tienda, o.ficha), None)
+            (self.de_tavily.add if tavily else self.de_tavily.discard)(pid)
 
     # 3. Referencia de mercado ----------------------------------------------
     def consultar_solotodo(self) -> dict[int, dict[str, int]]:
@@ -194,7 +214,7 @@ class Corrida:
             if categoria:
                 observaciones, minimos = leer_solotodo(registro, categoria)
                 mercado[prod["id"]] = minimos
-                self._registrar(observaciones)
+                self._registrar(observaciones, corrige=True)
         return mercado
 
     def _emparejar(self, p: dict) -> None:

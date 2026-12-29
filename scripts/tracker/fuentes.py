@@ -60,7 +60,7 @@ class Tavily:
         return r
 
     def buscar(self, consulta: str, dominio: str) -> tuple[list[dict], bool]:
-        """Resultados con el texto completo de cada página, y si ese texto es de las últimas 24 h."""
+        """Resultados con el texto completo de cada página, y si ese texto es reciente (HORAS_FRESCURA)."""
         datos = {"query": consulta, "include_domains": [dominio], "search_depth": "basic",
                  "max_results": 20, "include_raw_content": "markdown", "include_answer": False}
         try:

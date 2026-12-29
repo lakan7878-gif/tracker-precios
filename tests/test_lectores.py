@@ -113,8 +113,41 @@ class OtrasFuentes(unittest.TestCase):
                   "enviará tan pronto como vuelva a estar disponible.\n\n")
         [o] = leer_markdown(TIENDAS["silk"], u, "", f"# Lattafa Khamrah EDP 100 ml{oculto}Agregar al carrito", PERFUMES)
         self.assertEqual((o.precio, o.tachado, o.disponible), (26990, 59390, True))
-        [o] = leer_markdown(TIENDAS["silk"], u, "", f"# Lattafa Khamrah EDP 100 ml{oculto}Avísame", PERFUMES)
-        self.assertFalse(o.disponible)
+        # Tavily omite los botones: queda la etiqueta entre el SKU y el título.
+        for etiqueta, esperado in (("-55%", True), ("Agotado\n\n-55%", False), ("", None)):
+            md = f"Lattafa | SKU: LTTF28\n\n{etiqueta}\n\n# Lattafa Khamrah EDP 100 ml{oculto}Envío a Domicilio"
+            [o] = leer_markdown(TIENDAS["silk"], u, "", md, PERFUMES)
+            self.assertIs(o.disponible, esperado, etiqueta)
+        [o] = leer_markdown(TIENDAS["silk"], u, "", f"# Lattafa Khamrah EDP 100 ml{oculto}Envío", PERFUMES)
+        self.assertIsNone(o.disponible)
+
+    def test_etiquetas_de_elite(self):
+        u = "https://www.eliteperfumes.cl/products/lattafa-asad-hombre-edp-100-ml-h"
+        resto = "Lattafa Asad EDP 100 ML (H)\n\nPrecio de venta $22.890 Precio normal $49.990\n\nPrecio unitario\n\nAgotado\n\nCant."
+        for etiqueta, esperado in (("Restock 54% OFF ★★★★★ (396)", True), ("Agotado 26% OFF ★★★★★ (1)", False)):
+            [o] = leer_markdown(TIENDAS["elite"], u, "", f"Lattafa | SKU: 6291108735411 {etiqueta}\n\n# {resto}", PERFUMES)
+            self.assertIs(o.disponible, esperado, etiqueta)
+
+    def test_stock_de_perfumisimo_y_dperfumes(self):
+        perfumisimo = "https://perfumisimo.cl/products/afnan-9am-dive-edp-100ml-hombre"
+        dperfumes = "https://dperfumes.cl/valentina-edp-80-ml-valentino/"
+        for tienda, u, texto, esperado in (
+                ("perfumisimo", perfumisimo, "Precio: Precio de venta$ 35.900 / Stock: Solo quedan 13 unidades Cantidad:", True),
+                ("perfumisimo", perfumisimo, "Precio: Precio de venta$ 35.900 / Stock: Disponibles (23 unidades), listas", True),
+                ("perfumisimo", perfumisimo, "Precio: Precio de venta$ 35.900 / Stock: Agotado Cantidad: Retiro no disponible", False),
+                ("dperfumes", dperfumes, "$164.000 $123.000 Disponible a pedido (+7 días) Stock tienda física Agotado", True),
+                ("dperfumes", dperfumes, "$164.000 $123.000 Stock tienda física Agotado ¡Último disponible!", True),
+                ("dperfumes", dperfumes, "$164.000 $123.000 Agotado Avísame", False)):
+            [o] = leer_markdown(TIENDAS[tienda], u, "", f"# Perfume de prueba EDP 100 ml\n\n{texto}", PERFUMES)
+            self.assertIs(o.disponible, esperado, texto)
+
+    def test_a_pedido_se_puede_comprar(self):
+        u = "https://dperfumes.cl/valentina-edp-80-ml-valentino/"
+        for estado, esperado in (("BackOrder", True), ("OutOfStock", False)):
+            p = pagina("$164.000 $123.000", producto("Valentina Eau de Parfum 80 ml - Valentino", 123000)).replace("InStock", estado)
+            self.assertIn(estado, p)
+            [o] = leer_html(TIENDAS["dperfumes"], u, p, PERFUMES)
+            self.assertEqual(o.disponible, esperado)
 
     def test_ripley_no_lee_productos_patrocinados(self):
         u = "https://simple.ripley.cl/chaqueta-hombre-jack-jones-acolchada-2000405419283"
@@ -151,6 +184,8 @@ class OtrasFuentes(unittest.TestCase):
         [o] = leer_markdown(TIENDAS["zona"], u, "", md.format("Sin stock por ahora · Avísame"), PERFUMES)
         self.assertFalse(o.disponible)
         self.assertEqual(leer_markdown(TIENDAS["zona"], u, "", md.split("**Botella")[0], PERFUMES), [])
+        # Nombrar la botella sin precio ni stock (pasa en el menú de otro producto) no dice nada de esta.
+        self.assertEqual(leer_markdown(TIENDAS["zona"], u, "", md.format("Tester Perfume Burberry Her EDP Mujer"), PERFUMES), [])
 
     def test_titulo_sin_el_nombre_de_la_tienda(self):
         u = "https://dperfumes.cl/boss-bottled-infinite-edp-100-ml-hugo-boss/"

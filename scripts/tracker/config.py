@@ -19,7 +19,7 @@ ML_MINIMO = 15               # bajo esto es decant/miniatura aunque el título n
 # --- Presupuesto Tavily (plan gratis: 1.000 créditos al mes) ----------------
 CREDITOS_DIARIOS = 30        # 31 días × 30 = 930
 BUSQUEDAS_DIARIAS = 16       # 1 crédito cada una; el resto se usa en Extract (5 URL = 1 crédito)
-HORAS_FRESCURA = 24          # Tavily solo puede entregar copias de las últimas 24 h
+HORAS_FRESCURA = 3           # Tavily solo puede entregar copias de las últimas 3 h (no cuesta más)
 
 # --- Lectura directa --------------------------------------------------------
 USER_AGENT = "TrackerPreciosChile/1.0 (comparador personal; respeta robots.txt)"

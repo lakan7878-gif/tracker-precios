@@ -33,7 +33,7 @@ class Red:
             dominio = datos["include_domains"][0]
             if dominio == "silkperfumes.cl":
                 return json.dumps({"results": [{"url": SILK, "title": "Armani Code", "raw_content":
-                                                "# Armani Code EDT 50 ml\n\n$30.000\n\n$75.000\n\nAgregar"}]})
+                                                "Armani | SKU: ARM7\n\n-60%\n\n# Armani Code EDT 50 ml\n\n$30.000\n\n$75.000\n\nAgotado"}]})
             if dominio == "solotodo.cl":
                 return json.dumps({"results": [{"url": "https://www.solotodo.cl/products/7-ssd", "raw_content": ""}]})
             return '{"results": []}'
@@ -123,6 +123,40 @@ class CorridaCompleta(unittest.TestCase):
         fechas = [h["productos"][f"myshop-{url.rsplit('p', 1)[1]}"]["obs"][0]["f"] for url in cola if "viejo" in url]
         self.assertEqual(fechas, sorted(fechas))
         self.assertEqual(len(x._cola(c.TIENDAS["myshop"])), 400)
+
+    def test_solotodo_corrige_una_copia_vieja_de_tavily(self):
+        """Caso real: el 29-12 Tavily entregó $89.990 para un perfume que Ripley vendía a $137.990."""
+        ripley, u_ripley = c.TIENDAS["ripley"], "https://simple.ripley.cl/notebook-prueba-2000400203573p"
+        def leido(precio, tachado=None, **k):
+            return u.Observacion("ripley", ripley.identificar(u_ripley), u_ripley, "Notebook prueba 16 GB",
+                                 c.ELECTRONICA, precio, tachado=tachado, oficial=True, **k)
+        x = u.Corrida(historial_vacio(), HOY, None, None)
+        dia = lambda: [p["obs"] for p in x.h["productos"].values()]  # noqa: E731
+        x._registrar([leido(89990, 165990)], tavily=True)
+        x._registrar([leido(137990, solotodo_id=5)], corrige=True)
+        self.assertEqual(dia(), [[{"f": HOY.isoformat(), "p": 137990}]])
+        # Si coinciden, se conserva el tachado; una lectura directa de la tienda no se toca.
+        x = u.Corrida(historial_vacio(), HOY, None, None)
+        x._registrar([leido(89990, 165990)], tavily=True)
+        x._registrar([leido(89990)], corrige=True)
+        self.assertEqual(dia()[0][0]["l"], 165990)
+        x = u.Corrida(historial_vacio(), HOY, None, None)
+        x._registrar([leido(89990)])
+        x._registrar([leido(137990)], corrige=True)
+        self.assertEqual(dia()[0][0]["p"], 89990)
+        # Si SoloTodo sabe que es reacondicionado, sale aunque Tavily no lo dijera.
+        x = u.Corrida(historial_vacio(), HOY, None, None)
+        x._registrar([leido(89990)], tavily=True)
+        x._registrar([leido(89990, condicion="https://schema.org/RefurbishedCondition")], corrige=True)
+        self.assertEqual((dia(), [e["motivo"] for e in x.excluidos.values()], x.vistos_hoy), ([], ["reacondicionado"], set()))
+
+    def test_ficha_ilegible_deja_una_muestra(self):
+        x = u.Corrida(historial_vacio(), HOY, Tavily("clave", 30, lambda *a, **k: json.dumps(
+            {"results": [{"url": SILK, "raw_content": "# Armani Code EDT 50 ml\n\nSin precio visible"}]})), None)
+        x._extraer([(c.TIENDAS["silk"], SILK, c.PERFUMES)])
+        r = evaluar(x.h, {}, HOY, list(x.excluidos.values()))["resumen"]
+        self.assertEqual(r["filtrados"]["ilegible"], 1)
+        self.assertIn("Sin precio visible", r["ejemplos_filtrados"][0]["muestra"])
 
     def test_respeta_el_tope_de_creditos(self):
         red = Red()
