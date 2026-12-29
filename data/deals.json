@@ -1,43 +1,202 @@
 {
  "version": 1,
- "demo": true,
- "actualizado": "2026-12-29T13:00-03:00",
+ "demo": false,
+ "actualizado": "2026-12-29T13:26-03:00",
  "resumen": {
-  "revisados": 12,
-  "ofertas_reales": 7,
-  "posibles_inflados": 2,
+  "revisados": 161,
+  "ofertas_reales": 0,
+  "posibles_inflados": 0,
   "filtrados": {
-   "reacondicionado": 1,
-   "formato": 1,
-   "sin_volumen": 0,
-   "sin_stock": 0,
-   "sin_referencia": 0,
-   "bajo_umbral": 0
+   "reacondicionado": 0,
+   "formato": 10,
+   "sin_volumen": 12,
+   "sin_stock": 58,
+   "sin_referencia": 47,
+   "bajo_umbral": 34
   },
   "ejemplos_filtrados": [
    {
-    "titulo": "Notebook Lenovo ThinkPad T480 i5 16 GB Reacondicionado Grado A",
-    "tienda": "Falabella",
-    "motivo": "reacondicionado",
-    "detalle": "«reacondicionado» en título"
+    "titulo": "Lattafa Fakhar Black EDP 100 ml",
+    "tienda": "Silk Perfumes",
+    "motivo": "sin_stock",
+    "detalle": "agotado en la tienda"
    },
    {
-    "titulo": "Decant Nishane Hacivat Extrait 5 ml",
+    "titulo": "Lattafa Sheikh Al Shuyukh Luxe Edition EDP 100 ml",
+    "tienda": "Silk Perfumes",
+    "motivo": "sin_stock",
+    "detalle": "agotado en la tienda"
+   },
+   {
+    "titulo": "Lattafa Khamrah EDP 100 ml",
+    "tienda": "Silk Perfumes",
+    "motivo": "sin_stock",
+    "detalle": "agotado en la tienda"
+   },
+   {
+    "titulo": "Lattafa Suqraat EDP 100 ml",
+    "tienda": "Silk Perfumes",
+    "motivo": "sin_stock",
+    "detalle": "agotado en la tienda"
+   },
+   {
+    "titulo": "Afnan 9 AM Pour Femme EDP 100 ML (M)",
+    "tienda": "Elite Perfumes",
+    "motivo": "sin_stock",
+    "detalle": "agotado en la tienda"
+   },
+   {
+    "titulo": "Lattafa Pride Art Of Nature II EDP 100 ML",
+    "tienda": "Elite Perfumes",
+    "motivo": "sin_stock",
+    "detalle": "agotado en la tienda"
+   },
+   {
+    "titulo": "Maison Alhambra Pacific Blue EDP 80 ML (U)",
+    "tienda": "Elite Perfumes",
+    "motivo": "sin_stock",
+    "detalle": "agotado en la tienda"
+   },
+   {
+    "titulo": "Giorgio Armani Acqua Di Gioia Set EDP 100 ML + Crema 50 ML + EDP 15 ML (M)",
+    "tienda": "Elite Perfumes",
+    "motivo": "sin_stock",
+    "detalle": "agotado en la tienda"
+   },
+   {
+    "titulo": "Armaf Odyssey Spectra 100 ML (U)",
+    "tienda": "Elite Perfumes",
+    "motivo": "sin_stock",
+    "detalle": "agotado en la tienda"
+   },
+   {
+    "titulo": "Giorgio Armani Acqua Di Gio Profondo Set 100 Ml + 15 Ml Recargable/Refill 2025 EDP (H)",
+    "tienda": "Elite Perfumes",
+    "motivo": "sin_stock",
+    "detalle": "agotado en la tienda"
+   },
+   {
+    "titulo": "ANFAR 1950 Pistachio kunafa Dubai Chocolate Extrait EDP 80 ML (U)",
+    "tienda": "Elite Perfumes",
+    "motivo": "sin_stock",
+    "detalle": "agotado en la tienda"
+   },
+   {
+    "titulo": "Armaf Odyssey Tyrant Special 100 ML (H)",
+    "tienda": "Elite Perfumes",
+    "motivo": "sin_stock",
+    "detalle": "agotado en la tienda"
+   },
+   {
+    "titulo": "Fragrance World Liquid Brun EDP 100 ML (H)",
+    "tienda": "Elite Perfumes",
+    "motivo": "sin_stock",
+    "detalle": "agotado en la tienda"
+   },
+   {
+    "titulo": "Perfume Chanel Allure EDT Mujer",
     "tienda": "Zona Perfumes",
+    "motivo": "sin_volumen",
+    "detalle": "el título no indica ml"
+   },
+   {
+    "titulo": "Perfume Jesus del Pozo Halloween Blossom EDT Mujer",
+    "tienda": "Zona Perfumes",
+    "motivo": "sin_volumen",
+    "detalle": "el título no indica ml"
+   },
+   {
+    "titulo": "Perfume Lancome Tresor In Love EDP Mujer",
+    "tienda": "Zona Perfumes",
+    "motivo": "sin_volumen",
+    "detalle": "el título no indica ml"
+   },
+   {
+    "titulo": "Perfume Donna Karan DKNY My NY EDP Mujer",
+    "tienda": "Zona Perfumes",
+    "motivo": "sin_volumen",
+    "detalle": "el título no indica ml"
+   },
+   {
+    "titulo": "Perfume Jesus del Pozo Halloween Mia Me Mine EDT Mujer",
+    "tienda": "Zona Perfumes",
+    "motivo": "sin_volumen",
+    "detalle": "el título no indica ml"
+   },
+   {
+    "titulo": "Perfume Salvatore Ferragamo Uomo Signature EDP Hombre",
+    "tienda": "Zona Perfumes",
+    "motivo": "sin_volumen",
+    "detalle": "el título no indica ml"
+   },
+   {
+    "titulo": "Perfume Eight & Bob Nuit de Megeve EDP Unisex",
+    "tienda": "Zona Perfumes",
+    "motivo": "sin_volumen",
+    "detalle": "el título no indica ml"
+   },
+   {
+    "titulo": "Perfume Dunhill Icon Racing Red EDP Hombre",
+    "tienda": "Zona Perfumes",
+    "motivo": "sin_volumen",
+    "detalle": "el título no indica ml"
+   },
+   {
+    "titulo": "Perfume Chanel Bleu EDT Hombre",
+    "tienda": "Zona Perfumes",
+    "motivo": "sin_volumen",
+    "detalle": "el título no indica ml"
+   },
+   {
+    "titulo": "Perfume Creed Aventus EDP Hombre",
+    "tienda": "Zona Perfumes",
+    "motivo": "sin_volumen",
+    "detalle": "el título no indica ml"
+   },
+   {
+    "titulo": "Perfume Gucci Guilty Elixir Pour Homme Elixir de Parfum Hombre",
+    "tienda": "Zona Perfumes",
+    "motivo": "sin_volumen",
+    "detalle": "el título no indica ml"
+   },
+   {
+    "titulo": "Gentleman Society Eau de Parfum Ambrée 12.5 ml - Givenchy - Dperfumes.cl",
+    "tienda": "Dperfumes",
     "motivo": "formato",
-    "detalle": "«decant»"
+    "detalle": "12.5 ml"
+   },
+   {
+    "titulo": "Valentina Eau de Parfum 80 ml - Valentino - Dperfumes.cl",
+    "tienda": "Dperfumes",
+    "motivo": "sin_stock",
+    "detalle": "agotado en la tienda"
+   },
+   {
+    "titulo": "Acqua di Giò pour Homme Eau de Parfum 125 ml - Giorgio Armani - Dperfumes.cl",
+    "tienda": "Dperfumes",
+    "motivo": "sin_stock",
+    "detalle": "agotado en la tienda"
+   },
+   {
+    "titulo": "Nuit d'Issey Eau de Toilette 125 ml - Issey Miyake - Dperfumes.cl",
+    "tienda": "Dperfumes",
+    "motivo": "sin_stock",
+    "detalle": "agotado en la tienda"
+   },
+   {
+    "titulo": "Bombshell Eau de Parfum Travel Spray 7 ml - Victoria's Secret - Dperfumes.cl",
+    "tienda": "Dperfumes",
+    "motivo": "formato",
+    "detalle": "7 ml"
+   },
+   {
+    "titulo": "Costa Azzurra Parfum 100 ml - Tom Ford - Dperfumes.cl",
+    "tienda": "Dperfumes",
+    "motivo": "sin_stock",
+    "detalle": "agotado en la tienda"
    }
   ]
  },
  "ofertas": [
-{"id":"surprice-6151c55479","titulo":"Parka Mammut Whitehorn IN Hooded mujer 1013-01080","categoria":"ropa","url":"https://surprice.cl/","imagen":null,"tienda":{"id":"surprice","nombre":"Surprice"},"vendedor":{"nombre":"Surprice","oficial":true},"precio":{"actual":89990,"medio":"unico","tarjeta":null,"tachado":249990},"referencia":{"valor":229990,"fuente":"historial","dias":30},"descuento_real":60.9,"descuento_anunciado":64.0,"oferta_real":true,"posible_inflado":false,"exceso_tachado":null,"verificaciones":["Mínimo 30 días"],"perfume":null},
-{"id":"kliper-b443ae0788","titulo":"Polera Lacoste algodón pima TH6709 hombre","categoria":"ropa","url":"https://kliper.cl/","imagen":null,"tienda":{"id":"kliper","nombre":"Kliper"},"vendedor":{"nombre":"Kliper","oficial":true},"precio":{"actual":27990,"medio":"unico","tarjeta":null,"tachado":74990},"referencia":{"valor":69990,"fuente":"historial","dias":28},"descuento_real":60.0,"descuento_anunciado":62.7,"oferta_real":true,"posible_inflado":false,"exceso_tachado":null,"verificaciones":["Mínimo 28 días"],"perfume":null},
-{"id":"zona-72b70d3492","titulo":"Nishane Hacivat Extrait de Parfum 100 ml","categoria":"perfumes","url":"https://zonaperfumes.cl/","imagen":null,"tienda":{"id":"zona","nombre":"Zona Perfumes"},"vendedor":{"nombre":"Zona Perfumes","oficial":true},"precio":{"actual":119990,"medio":"transferencia","tarjeta":125990,"tachado":299990},"referencia":{"valor":269990,"fuente":"historial","dias":24},"descuento_real":55.6,"descuento_anunciado":60.0,"oferta_real":true,"posible_inflado":false,"exceso_tachado":null,"verificaciones":["Mínimo 24 días"],"perfume":{"ml":100,"concentracion":"Extrait","tester":false,"estuche":false,"precio_100ml":119990}},
-{"id":"elite-8649cf481e","titulo":"Lattafa Asad EDP 100 ml Hombre","categoria":"perfumes","url":"https://eliteperfumes.cl/","imagen":null,"tienda":{"id":"elite","nombre":"Elite Perfumes"},"vendedor":{"nombre":"Elite Perfumes","oficial":true},"precio":{"actual":16990,"medio":"unico","tarjeta":null,"tachado":42990},"referencia":{"valor":36990,"fuente":"historial","dias":30},"descuento_real":54.1,"descuento_anunciado":60.5,"oferta_real":true,"posible_inflado":false,"exceso_tachado":null,"verificaciones":["Mínimo 30 días"],"perfume":{"ml":100,"concentracion":"EDP","tester":false,"estuche":false,"precio_100ml":16990}},
-{"id":"silk-d84aaca7d0","titulo":"Giorgio Armani Acqua di Giò Profondo EDP 100 ml Hombre","categoria":"perfumes","url":"https://silkperfumes.cl/","imagen":null,"tienda":{"id":"silk","nombre":"Silk Perfumes"},"vendedor":{"nombre":"Silk Perfumes","oficial":true},"precio":{"actual":52990,"medio":"unico","tarjeta":null,"tachado":129990},"referencia":{"valor":111990,"fuente":"historial","dias":30},"descuento_real":52.7,"descuento_anunciado":59.2,"oferta_real":true,"posible_inflado":false,"exceso_tachado":null,"verificaciones":["Mínimo 30 días"],"perfume":{"ml":100,"concentracion":"EDP","tester":false,"estuche":false,"precio_100ml":52990}},
-{"id":"myshop-b8152953a7","titulo":"SSD Kingston NV3 1 TB NVMe PCIe 4.0 SNV3S/1000G","categoria":"electronica","url":"https://myshop.cl/","imagen":null,"tienda":{"id":"myshop","nombre":"MyShop"},"vendedor":{"nombre":"MyShop","oficial":true},"precio":{"actual":34990,"medio":"transferencia","tarjeta":36890,"tachado":79990},"referencia":{"valor":71990,"fuente":"solotodo","tiendas":3},"descuento_real":51.4,"descuento_anunciado":56.3,"oferta_real":true,"posible_inflado":false,"exceso_tachado":null,"verificaciones":["Bajo referencia SoloTodo"],"perfume":null},
-{"id":"perfumisimo-aa2a0f194b","titulo":"Versace Eros EDT 100 ml Hombre Tester","categoria":"perfumes","url":"https://perfumisimo.cl/","imagen":null,"tienda":{"id":"perfumisimo","nombre":"Perfumisimo"},"vendedor":{"nombre":"Perfumisimo","oficial":true},"precio":{"actual":29990,"medio":"unico","tarjeta":null,"tachado":69990},"referencia":{"valor":60490,"fuente":"historial","dias":18},"descuento_real":50.4,"descuento_anunciado":57.2,"oferta_real":true,"posible_inflado":false,"exceso_tachado":null,"verificaciones":["Mínimo 18 días"],"perfume":{"ml":100,"concentracion":"EDT","tester":true,"estuche":false,"precio_100ml":29990}},
-{"id":"pcfactory-3809aa555e","titulo":"Mouse Logitech G Pro X Superlight 2 Negro","categoria":"electronica","url":"https://pcfactory.cl/","imagen":null,"tienda":{"id":"pcfactory","nombre":"PC Factory"},"vendedor":{"nombre":"PC Factory","oficial":true},"precio":{"actual":69990,"medio":"transferencia","tarjeta":72990,"tachado":129990},"referencia":{"valor":119990,"fuente":"solotodo","tiendas":3},"descuento_real":41.7,"descuento_anunciado":46.2,"oferta_real":false,"posible_inflado":false,"exceso_tachado":null,"verificaciones":["Bajo referencia SoloTodo"],"perfume":null},
-{"id":"bip-c025d3e1ca","titulo":"Monitor LG 24MS500-B 24\" IPS Full HD 100 Hz","categoria":"electronica","url":"https://bip.cl/","imagen":null,"tienda":{"id":"bip","nombre":"Bip"},"vendedor":{"nombre":"Bip","oficial":true},"precio":{"actual":84990,"medio":"transferencia","tarjeta":87630,"tachado":219990},"referencia":{"valor":89990,"fuente":"historial","dias":30},"descuento_real":5.6,"descuento_anunciado":61.4,"oferta_real":false,"posible_inflado":true,"exceso_tachado":144,"verificaciones":[],"perfume":null},
-{"id":"falabella-550408ca40","titulo":"Zapatilla urbana cuero blanca hombre","categoria":"ropa","url":"https://falabella.com/","imagen":null,"tienda":{"id":"falabella","nombre":"Falabella"},"vendedor":{"nombre":"Vendedor externo de prueba","oficial":false},"precio":{"actual":39990,"medio":"unico","tarjeta":null,"tachado":119990},"referencia":{"valor":40990,"fuente":"historial","dias":21},"descuento_real":2.4,"descuento_anunciado":66.7,"oferta_real":false,"posible_inflado":true,"exceso_tachado":193,"verificaciones":[],"perfume":null}
+
 ]}
