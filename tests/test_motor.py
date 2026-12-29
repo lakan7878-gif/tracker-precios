@@ -129,6 +129,13 @@ class Reglas(Base):
         r = self.evaluar([{"motivo": "reacondicionado", "titulo": "x", "tienda": "SoloTodo", "detalle": ""}])
         self.assertEqual((r["resumen"]["filtrados"]["reacondicionado"], r["resumen"]["revisados"]), (1, 2))
 
+    def test_resumen_por_tienda(self):
+        self.ver(obs())
+        malos = [{"motivo": "sin_stock", "titulo": str(i), "tienda": "Elite Perfumes", "detalle": ""} for i in range(9)]
+        r = evaluar(self.h, {}, HOY, malos, ["aviso"])["resumen"]
+        self.assertEqual(r["por_tienda"], {"Elite Perfumes": {"sin_stock": 9}, "Silk Perfumes": {"leidos": 1}})
+        self.assertEqual((len(r["ejemplos_filtrados"]), r["filtrados"]["sin_stock"], r["avisos"]), (3, 9, ["aviso"]))
+
     def test_un_precio_de_ayer_no_se_publica(self):
         self.pasado(100000, 10)
         self.ver(obs(precio=30000), 1)

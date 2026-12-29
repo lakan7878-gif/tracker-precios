@@ -66,7 +66,7 @@ _FEMENINO = {"mujer", "mujeres", "women", "woman", "femme", "donna", "femenino",
 _VACIAS = {"perfume", "perfumes", "colonia", "fragancia", "de", "del", "la", "el", "los", "las", "le", "les",
            "by", "for", "para", "pour", "y", "and", "eau", "unisex", "ml", "original", "originales", "nuevo",
            "nueva", "spray", "vaporizador", "natural", "sellado", "botella", "tester", "con", "sin", "caja",
-           "oferta", "the", "&"}
+           "oferta", "the", "&", "edpi", "edti"}
 
 
 def formato_perfume_excluido(titulo: str, url: str = "") -> str | None:
@@ -91,7 +91,7 @@ def atributos_perfume(titulo: str, url: str = "") -> dict:
     volumenes = {float(v.replace(",", ".")) for v in ML_RE.findall(t)}
     if not volumenes:
         volumenes = {float(v.replace(",", ".")) for v in ML_RE.findall(u)}
-    estuche = bool(_ESTUCHE.search(t)) or len(volumenes) > 1
+    estuche = bool(_ESTUCHE.search(t) or _ESTUCHE.search(u)) or len(volumenes) > 1
     palabras = set(re.findall(r"[a-z0-9]+", t))
     m, f = palabras & _MASCULINO or "h" in palabras, bool(palabras & _FEMENINO)
     ml = None if estuche or not volumenes else volumenes.pop()

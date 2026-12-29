@@ -257,10 +257,12 @@ def main() -> int:
 
     podar(historial, hoy)
     historial["actualizado"] = ahora.isoformat(timespec="minutes")
-    resultado = evaluar(historial, mercado, hoy, list(corrida.excluidos.values()))
+    resultado = evaluar(historial, mercado, hoy, list(corrida.excluidos.values()), corrida.avisos)
     r = resultado["resumen"]
     print(f"  {r['revisados']} revisados, {r['ofertas_reales']} ofertas reales ≥50%, "
           f"{r['posibles_inflados']} posibles inflados, filtrados: {r['filtrados']}")
+    for tienda, cuenta in r["por_tienda"].items():
+        print(f"    {tienda:<16} {cuenta}")
     if not args.simular:
         guardar_historial(historial)
         guardar_ofertas(resultado)

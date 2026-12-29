@@ -49,9 +49,10 @@ def a_clp(valor) -> int | None:
 # --- Lectura de precios en texto visible -----------------------------------
 _PRECIO = re.compile(r"\$\s?(\d{1,3}(?:[.,]\d{3})+|\d{4,8})(?![\d.,]*\d)")
 _IGNORAR = re.compile(r"cuotas?\b|mensual|al mes|\bdespacho|\benvio|\bsobre\b|ahorr|\bpuntos|gift|hasta|"
-                      r"cupon|\bx ?\d+ de\b")
+                      r"cupon|\bx ?\d+ de\b|precio por \d|unitario")
 _TRANSFERENCIA = re.compile(r"transferencia|efectivo|deposito")
 _TARJETA = re.compile(r"otros? medios?|con tarjetas?|tarjetas? de credito|webpay|mercado ?pago")
+_TARJETA_TIENDA = re.compile(r"t\. ?credito|\bcmr\b|tarjeta (?:ripley|cencosud|paris|falabella)")
 _LISTA = re.compile(r"\bantes\b|\bnormal\b|\blista\b|\bregular\b")
 
 
@@ -108,6 +109,13 @@ def precios_de_texto(texto: str, titulo: str, conocido: int | None = None) -> di
         elif v > actual and v != tarjeta and v <= actual * 12:
             if t["tachado"] or _LISTA.search(t["antes"]) or lista is None:
                 lista = max(v, lista or 0)
+    # Ripley, Falabella y Paris: si el mínimo exige su tarjeta, se conserva también el precio para el resto.
+    propia = next((t for t in bloque if t["valor"] == actual and _TARJETA_TIENDA.search(t["antes"])), None)
+    internet = next((t["valor"] for t in bloque if re.search(r"\binternet\b", t["antes"])), None)
+    if propia and internet and internet > actual:
+        tarjeta, dual = internet, True
+        mayores = [t["valor"] for t in bloque if t["valor"] > internet]
+        lista = max(mayores) if mayores else None
     return {"precio": actual, "precio_tarjeta": tarjeta, "tachado": lista, "dual": dual}
 
 
@@ -177,8 +185,8 @@ def leer_html(t: Tienda, url: str, pagina: str, categoria: str) -> list[Observac
         return []
     ld = _producto_jsonld(pagina) or {}
     h1 = re.search(r"<h1[^>]*>(.*?)</h1>", pagina, re.S | re.I)
-    titulo = limpiar(ld.get("name") or (h1 and re.sub(r"<[^>]+>", " ", h1.group(1)))
-                     or _meta(pagina, "og:title"))
+    titulo = titulo_limpio(t, ld.get("name") or (h1 and re.sub(r"<[^>]+>", " ", h1.group(1)))
+                           or _meta(pagina, "og:title"))
     ofertas = [o for o in _aplanar_ofertas(ld.get("offers"))]
     precios = [p for p in (a_clp(o.get("price") or o.get("lowPrice")) for o in ofertas) if p]
     precio = min(precios) if precios else a_clp(_meta(pagina, "product:price:amount") or _meta(pagina, "price"))
@@ -287,19 +295,70 @@ def leer_vtex(t: Tienda, url: str, cuerpo: str, categoria: str) -> list[Observac
 
 
 # --- Markdown de Tavily (tiendas que no aceptan lectura directa) -----------
+_ENLACE = re.compile(r"!?\[((?:[^\[\]]|\[[^\]]*\])*)\]\(([^)\s]*)[^)]*\)")
+_OTROS_PRODUCTOS = re.compile(r"patrocinad|relacionad|recomendad|tambi[eé]n te|te puede|similares|"
+                              r"vistos recientemente|otros clientes|completa tu", re.I)
+_BOTON_COMPRA = re.compile(r"(?:agregar|anadir|sumar) al (?:carrito|carro|bolso|bolsa)|comprar ahora")
+_AGOTADO = re.compile(r"\bagotad[oa]\b|\bsin stock\b|\bno disponible\b")
+
+
+def titulo_limpio(t: Tienda, titulo: str) -> str:
+    """Quita el nombre de la tienda que muchas páginas agregan al final: «… - Dperfumes.cl»."""
+    marca = "|".join(re.escape(x) for x in (t.dominio, t.nombre))
+    return re.sub(rf"\s*[-–—|]\s*(?:{marca})\s*$", "", limpiar(titulo), flags=re.I)
+
+
+def _zona_del_producto(t: Tienda, ficha: str, texto: str, titulo: str) -> str | None:
+    """Texto entre el título y el primer enlace o sección de otro producto.
+    Los patrocinados se intercalan con la ficha: pasado ese punto un precio puede ser de cualquiera."""
+    desde = _posicion_titulo(texto, titulo)
+    if desde is None:
+        return None
+    zona = texto[desde:]
+    for m in _ENLACE.finditer(zona):
+        otra = t.identificar(m.group(2))
+        if otra and otra != ficha:
+            zona = zona[:m.start()]
+            break
+    m = _OTROS_PRODUCTOS.search(zona)
+    zona = zona[:m.start()] if m else zona
+    return _ENLACE.sub(r"\1", zona)
+
+
+def _botellas(t: Tienda, zona: str) -> list[dict] | None:
+    """Zona Perfumes ofrece decants y botella en la misma ficha; el precio principal es el del decant."""
+    if t.id != "zona":
+        return None
+    salida = []
+    for m in re.finditer(r"botella\s+(\d{2,3})\s*ml(\s+tester)?([^$]{0,60})(\$\s?[\d.]+)?", re.sub(r"[*|_#]", " ", zona), re.I):
+        precio = a_clp(m.group(4)) if m.group(4) else None
+        agotada = bool(_AGOTADO.search(plano(m.group(3)))) or not precio
+        nombre = f"botella {m.group(1)} ml{' tester' if m.group(2) else ''}"
+        if nombre not in {b["nombre"] for b in salida}:
+            salida.append({"nombre": nombre, "precio": precio or PRECIO_MIN, "disponible": not agotada})
+    return salida
+
+
 def leer_markdown(t: Tienda, url: str, titulo: str, texto: str, categoria: str) -> list[Observacion]:
     ficha = t.identificar(url)
     h1 = re.search(r"^#\s+(.+)$", texto or "", re.M)
-    titulo = limpiar(re.sub(r"[*_`]|\[|\]\([^)]*\)", "", h1.group(1)) if h1 else titulo.split(" | ")[0])
+    titulo = titulo_limpio(t, re.sub(r"[*_`]|\[|\]\([^)]*\)", "", h1.group(1)) if h1 else titulo)
     if not ficha or not texto or not titulo:
         return []
-    sin_enlaces = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", texto)
-    p = precios_de_texto(sin_enlaces, titulo)
+    zona = _zona_del_producto(t, ficha, texto, titulo)
+    if not zona:
+        return []
+    botellas = _botellas(t, zona)
+    if botellas is not None:
+        return [Observacion(tienda=t.id, ficha=f"{ficha}:{b['nombre'].replace(' ', '-')}", url=url,
+                            titulo=f"{titulo} {b['nombre']}", categoria=categoria, precio=b["precio"],
+                            dual=True, disponible=b["disponible"], **_vendedor(t, None)) for b in botellas]
+    p = precios_de_texto(zona, titulo)
     if not p:
         return []
-    desde = _posicion_titulo(sin_enlaces, titulo) or 0
-    cerca = sin_enlaces[desde:desde + 1500]
-    agotado = re.search(r"\b(agotado|sin stock|no disponible|producto no disponible)\b", plano(cerca))
+    cerca = zona[:1500]
+    # Shopify deja «está agotado» oculto en todas las fichas: manda el botón de compra.
+    agotado = _AGOTADO.search(plano(cerca)) and not _BOTON_COMPRA.search(plano(cerca))
     v = re.search(r"Vendido por:?\s*\**([^\n*|]{2,40})", cerca, re.I)
     return [Observacion(tienda=t.id, ficha=ficha, url=url, titulo=titulo, categoria=categoria,
                         disponible=not agotado, descripcion=limpiar(cerca[:600]), **p,

@@ -106,6 +106,58 @@ class OtrasFuentes(unittest.TestCase):
         self.assertEqual((o.titulo, o.precio, o.tachado, o.vendedor, o.oficial),
                          ("Perfume Good Girl EDP 80 ml", 74990, 189990, "Perfumes Sur", False))
 
+    def test_agotado_oculto_de_shopify(self):
+        """Texto real de Silk Perfumes con el producto disponible."""
+        u = "https://silkperfumes.cl/products/lattafa-khamrah-edp-100ml"
+        oculto = ("\n\n$26.990 $59.390\n\nPrecio unitario / Agotado\n\n4 reseñas\n\nLattafa Khamrah EDP 100 ml está agotado y se "
+                  "enviará tan pronto como vuelva a estar disponible.\n\n")
+        [o] = leer_markdown(TIENDAS["silk"], u, "", f"# Lattafa Khamrah EDP 100 ml{oculto}Agregar al carrito", PERFUMES)
+        self.assertEqual((o.precio, o.tachado, o.disponible), (26990, 59390, True))
+        [o] = leer_markdown(TIENDAS["silk"], u, "", f"# Lattafa Khamrah EDP 100 ml{oculto}Avísame", PERFUMES)
+        self.assertFalse(o.disponible)
+
+    def test_ripley_no_lee_productos_patrocinados(self):
+        u = "https://simple.ripley.cl/chaqueta-hombre-jack-jones-acolchada-2000405419283"
+        ajeno = "[PANTUFLAS HOMBRE $9.990 $5.990](https://simple.ripley.cl/pantuflas-hombre-2000377777777p)\n\n$9.990\n\n$5.990"
+        propio = "Vendido por: Ripley\n\nNormal\n\n$49.990\n\nInternet\n\n$14.990\n\n-70%\n\nT. Crédito\n\n{}\n\n"
+        titulo = "# CHAQUETA HOMBRE JACK & JONES ACOLCHADA\n\n"
+        self.assertEqual(leer_markdown(TIENDAS["ripley"], u, "", titulo + ajeno, ROPA), [])
+        self.assertEqual(leer_markdown(TIENDAS["ripley"], u, "", titulo + "Patrocinado\n\n$9.990 $5.990", ROPA), [])
+        [o] = leer_markdown(TIENDAS["ripley"], u, "", titulo + propio.format("$14.990") + ajeno, ROPA)
+        self.assertEqual((o.precio, o.precio_tarjeta, o.tachado, o.oficial), (14990, None, 49990, True))
+        [o] = leer_markdown(TIENDAS["ripley"], u, "", titulo + propio.format("$12.990") + ajeno, ROPA)
+        self.assertEqual((o.precio, o.precio_tarjeta, o.tachado, o.dual), (12990, 14990, 49990, True))
+
+    def test_fichas_reales_de_elite_y_ripley(self):
+        """Estructura copiada de las páginas del 29-12-2026."""
+        [o] = leer_markdown(TIENDAS["elite"], "https://www.eliteperfumes.cl/products/lattafa-asad-hombre-edp-100-ml-h", "", (
+            "# Lattafa Asad EDP 100 ML (H)\n\n Precio de venta $22.890    Precio normal $49.990   \n\nPrecio unitario \n\n Agotado \n\n"
+            "[4,6 reseñas](https://www.eliteperfumes.cl/products/lattafa-asad-hombre-edp-100-ml-h#r)\n\n Cant. \n\nAgregar al Carrito\n\n"
+            "bodega testers outlet: 2"), PERFUMES)
+        self.assertEqual((o.precio, o.tachado, o.disponible), (22890, 49990, True))
+        for unidad in ("$299.833", "$59.990"):
+            [o] = leer_markdown(TIENDAS["ripley"], "https://simple.ripley.cl/perfume-etienne-aura-mujer-edp-100-ml-2000398315425p", "", (
+                "# PERFUME ETIENNE AURA MUJER EDP 100 ML\n\nVendido por: Ripley\n\nInternet\n$17.990\n\nT. Crédito\n\n$14.390-20%\n\n"
+                f"Solicítala ahora\n\nPrecio por 100 Gramos {unidad}\n\nComprar ahora\n\n[OTRO EDT 100ML $39.990$31.990$27.990 Patrocinado]"
+                "(https://simple.ripley.cl/big-pony-no-2-mpm10003330446)"), PERFUMES)
+            self.assertEqual((o.precio, o.precio_tarjeta, o.tachado, o.dual), (14390, 17990, None, True))
+
+    def test_zona_usa_la_botella_y_no_el_decant(self):
+        u = "https://www.zonaperfumes.cl/perfume-creed-aventus-edp-hombre/"
+        md = ("# Perfume Creed Aventus EDP Hombre\n\nPrecio oferta pago por transferencia Desde $21.500\n\nPruébalo en decant desde $21.500\n\n"
+              "**3 ml** $21.500 $7.167/ml\n\n**15 ml** $83.000 $5.533/ml\n\n**Botella 100 ml** {}\n\nAgregar al carrito")
+        [o] = leer_markdown(TIENDAS["zona"], u, "", md.format("$399.000"), PERFUMES)
+        self.assertEqual((o.titulo, o.precio, o.disponible), ("Perfume Creed Aventus EDP Hombre botella 100 ml", 399000, True))
+        [o] = leer_markdown(TIENDAS["zona"], u, "", md.format("Sin stock por ahora · Avísame"), PERFUMES)
+        self.assertFalse(o.disponible)
+        self.assertEqual(leer_markdown(TIENDAS["zona"], u, "", md.split("**Botella")[0], PERFUMES), [])
+
+    def test_titulo_sin_el_nombre_de_la_tienda(self):
+        u = "https://dperfumes.cl/boss-bottled-infinite-edp-100-ml-hugo-boss/"
+        [o] = leer_html(TIENDAS["dperfumes"], u, pagina(
+            "$132.000 $92.400", producto("Boss Bottled Infinite Eau de Parfum 100 ml - Hugo Boss - Dperfumes.cl", 92400)), PERFUMES)
+        self.assertEqual(o.titulo, "Boss Bottled Infinite Eau de Parfum 100 ml - Hugo Boss")
+
     def test_markdown_sin_precio_no_inventa(self):
         u = "https://www.falabella.com/falabella-cl/product/1/x"
         self.assertEqual(leer_markdown(TIENDAS["falabella"], u, "x", "# Perfume\n\nSin precio", PERFUMES), [])

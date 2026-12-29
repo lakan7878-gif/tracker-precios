@@ -155,7 +155,29 @@ def _verificaciones(p: dict, precio: int, ref: dict, mercado: dict, hoy: date) -
     return salida
 
 
-def evaluar(historial: dict, mercado: dict, hoy: date, excluidos: list[dict] | None = None) -> dict:
+def _ejemplos(excluidos: list[dict]) -> list[dict]:
+    """Hasta 3 por tienda y motivo, para que una sola tienda no llene la lista."""
+    vistos, salida = Counter(), []
+    for e in excluidos:
+        vistos[e["tienda"], e["motivo"]] += 1
+        if vistos[e["tienda"], e["motivo"]] <= 3:
+            salida.append(e)
+    return salida[:60]
+
+
+def _por_tienda(historial: dict, hoy: date, excluidos: list[dict]) -> dict:
+    """Cuántos precios se leyeron hoy por tienda y cuántos se excluyeron: delata a la que dejó de leerse bien."""
+    cuenta: dict[str, Counter] = {}
+    for p in historial["productos"].values():
+        if p["obs"][-1]["f"] == hoy.isoformat():
+            cuenta.setdefault(c.TIENDAS[p["tienda"]].nombre, Counter())["leidos"] += 1
+    for e in excluidos:
+        cuenta.setdefault(e["tienda"], Counter())[e["motivo"]] += 1
+    return {k: dict(v) for k, v in sorted(cuenta.items())}
+
+
+def evaluar(historial: dict, mercado: dict, hoy: date, excluidos: list[dict] | None = None,
+            avisos: list[str] | None = None) -> dict:
     """Genera el contenido de deals.json con los productos vistos hoy."""
     excluidos = list(excluidos or [])
     por_clave: dict[str, list] = {}
@@ -208,7 +230,9 @@ def evaluar(historial: dict, mercado: dict, hoy: date, excluidos: list[dict] | N
             "ofertas_reales": sum(o["oferta_real"] for o in ofertas),
             "posibles_inflados": sum(o["posible_inflado"] for o in ofertas),
             "filtrados": {k: conteo[k] for k in MOTIVOS},
-            "ejemplos_filtrados": excluidos[:30],
+            "ejemplos_filtrados": _ejemplos(excluidos),
+            "por_tienda": _por_tienda(historial, hoy, excluidos),
+            "avisos": list(avisos or []),
         },
         "ofertas": ofertas,
     }
