@@ -1,17 +1,18 @@
 {
  "version": 1,
  "demo": false,
- "actualizado": "2026-12-29T13:26-03:00",
+ "actualizado": "2026-12-29T14:50-03:00",
  "resumen": {
-  "revisados": 161,
+  "revisados": 148,
+  "desde": "2026-12-29",
   "ofertas_reales": 0,
   "posibles_inflados": 0,
   "filtrados": {
    "reacondicionado": 0,
-   "formato": 10,
-   "sin_volumen": 12,
-   "sin_stock": 58,
-   "sin_referencia": 47,
+   "formato": 9,
+   "sin_volumen": 0,
+   "sin_stock": 71,
+   "sin_referencia": 34,
    "bajo_umbral": 34
   },
   "ejemplos_filtrados": [
@@ -29,12 +30,6 @@
    },
    {
     "titulo": "Lattafa Khamrah EDP 100 ml",
-    "tienda": "Silk Perfumes",
-    "motivo": "sin_stock",
-    "detalle": "agotado en la tienda"
-   },
-   {
-    "titulo": "Lattafa Suqraat EDP 100 ml",
     "tienda": "Silk Perfumes",
     "motivo": "sin_stock",
     "detalle": "agotado en la tienda"
@@ -58,143 +53,117 @@
     "detalle": "agotado en la tienda"
    },
    {
-    "titulo": "Giorgio Armani Acqua Di Gioia Set EDP 100 ML + Crema 50 ML + EDP 15 ML (M)",
-    "tienda": "Elite Perfumes",
+    "titulo": "Perfume Chanel Allure EDT Mujer botella 100 ml",
+    "tienda": "Zona Perfumes",
     "motivo": "sin_stock",
     "detalle": "agotado en la tienda"
    },
    {
-    "titulo": "Armaf Odyssey Spectra 100 ML (U)",
-    "tienda": "Elite Perfumes",
+    "titulo": "Perfume Jesus del Pozo Halloween Blossom EDT Mujer botella 100 ml tester",
+    "tienda": "Zona Perfumes",
     "motivo": "sin_stock",
     "detalle": "agotado en la tienda"
    },
    {
-    "titulo": "Giorgio Armani Acqua Di Gio Profondo Set 100 Ml + 15 Ml Recargable/Refill 2025 EDP (H)",
-    "tienda": "Elite Perfumes",
+    "titulo": "Perfume Salvatore Ferragamo Uomo Signature EDP Hombre botella 100 ml",
+    "tienda": "Zona Perfumes",
     "motivo": "sin_stock",
     "detalle": "agotado en la tienda"
    },
    {
-    "titulo": "ANFAR 1950 Pistachio kunafa Dubai Chocolate Extrait EDP 80 ML (U)",
-    "tienda": "Elite Perfumes",
-    "motivo": "sin_stock",
-    "detalle": "agotado en la tienda"
-   },
-   {
-    "titulo": "Armaf Odyssey Tyrant Special 100 ML (H)",
-    "tienda": "Elite Perfumes",
-    "motivo": "sin_stock",
-    "detalle": "agotado en la tienda"
-   },
-   {
-    "titulo": "Fragrance World Liquid Brun EDP 100 ML (H)",
-    "tienda": "Elite Perfumes",
-    "motivo": "sin_stock",
-    "detalle": "agotado en la tienda"
-   },
-   {
-    "titulo": "Perfume Chanel Allure EDT Mujer",
-    "tienda": "Zona Perfumes",
-    "motivo": "sin_volumen",
-    "detalle": "el título no indica ml"
-   },
-   {
-    "titulo": "Perfume Jesus del Pozo Halloween Blossom EDT Mujer",
-    "tienda": "Zona Perfumes",
-    "motivo": "sin_volumen",
-    "detalle": "el título no indica ml"
-   },
-   {
-    "titulo": "Perfume Lancome Tresor In Love EDP Mujer",
-    "tienda": "Zona Perfumes",
-    "motivo": "sin_volumen",
-    "detalle": "el título no indica ml"
-   },
-   {
-    "titulo": "Perfume Donna Karan DKNY My NY EDP Mujer",
-    "tienda": "Zona Perfumes",
-    "motivo": "sin_volumen",
-    "detalle": "el título no indica ml"
-   },
-   {
-    "titulo": "Perfume Jesus del Pozo Halloween Mia Me Mine EDT Mujer",
-    "tienda": "Zona Perfumes",
-    "motivo": "sin_volumen",
-    "detalle": "el título no indica ml"
-   },
-   {
-    "titulo": "Perfume Salvatore Ferragamo Uomo Signature EDP Hombre",
-    "tienda": "Zona Perfumes",
-    "motivo": "sin_volumen",
-    "detalle": "el título no indica ml"
-   },
-   {
-    "titulo": "Perfume Eight & Bob Nuit de Megeve EDP Unisex",
-    "tienda": "Zona Perfumes",
-    "motivo": "sin_volumen",
-    "detalle": "el título no indica ml"
-   },
-   {
-    "titulo": "Perfume Dunhill Icon Racing Red EDP Hombre",
-    "tienda": "Zona Perfumes",
-    "motivo": "sin_volumen",
-    "detalle": "el título no indica ml"
-   },
-   {
-    "titulo": "Perfume Chanel Bleu EDT Hombre",
-    "tienda": "Zona Perfumes",
-    "motivo": "sin_volumen",
-    "detalle": "el título no indica ml"
-   },
-   {
-    "titulo": "Perfume Creed Aventus EDP Hombre",
-    "tienda": "Zona Perfumes",
-    "motivo": "sin_volumen",
-    "detalle": "el título no indica ml"
-   },
-   {
-    "titulo": "Perfume Gucci Guilty Elixir Pour Homme Elixir de Parfum Hombre",
-    "tienda": "Zona Perfumes",
-    "motivo": "sin_volumen",
-    "detalle": "el título no indica ml"
-   },
-   {
-    "titulo": "Gentleman Society Eau de Parfum Ambrée 12.5 ml - Givenchy - Dperfumes.cl",
+    "titulo": "Gentleman Society Eau de Parfum Ambrée 12.5 ml - Givenchy",
     "tienda": "Dperfumes",
     "motivo": "formato",
     "detalle": "12.5 ml"
    },
    {
-    "titulo": "Valentina Eau de Parfum 80 ml - Valentino - Dperfumes.cl",
+    "titulo": "Valentina Eau de Parfum 80 ml - Valentino",
     "tienda": "Dperfumes",
     "motivo": "sin_stock",
     "detalle": "agotado en la tienda"
    },
    {
-    "titulo": "Acqua di Giò pour Homme Eau de Parfum 125 ml - Giorgio Armani - Dperfumes.cl",
+    "titulo": "Acqua di Giò pour Homme Eau de Parfum 125 ml - Giorgio Armani",
     "tienda": "Dperfumes",
     "motivo": "sin_stock",
     "detalle": "agotado en la tienda"
    },
    {
-    "titulo": "Nuit d'Issey Eau de Toilette 125 ml - Issey Miyake - Dperfumes.cl",
+    "titulo": "Nuit d'Issey Eau de Toilette 125 ml - Issey Miyake",
     "tienda": "Dperfumes",
     "motivo": "sin_stock",
     "detalle": "agotado en la tienda"
    },
    {
-    "titulo": "Bombshell Eau de Parfum Travel Spray 7 ml - Victoria's Secret - Dperfumes.cl",
+    "titulo": "Bombshell Eau de Parfum Travel Spray 7 ml - Victoria's Secret",
     "tienda": "Dperfumes",
     "motivo": "formato",
     "detalle": "7 ml"
    },
    {
-    "titulo": "Costa Azzurra Parfum 100 ml - Tom Ford - Dperfumes.cl",
+    "titulo": "Set Miniaturas Private Blend Collection 4 x 4 ml - Tom Ford",
     "tienda": "Dperfumes",
+    "motivo": "formato",
+    "detalle": "«miniaturas»"
+   },
+   {
+    "titulo": "Audífonos Bose QuietComfort Ultra Over Ear Noise Cancelling Audio Espacial - Negro",
+    "tienda": "Bestmart",
     "motivo": "sin_stock",
     "detalle": "agotado en la tienda"
    }
+  ],
+  "por_tienda": {
+   "Bestmart": {
+    "sin_stock": 1
+   },
+   "Casa Royal": {
+    "leidos": 8
+   },
+   "Dperfumes": {
+    "leidos": 10,
+    "formato": 9,
+    "sin_stock": 22
+   },
+   "Elite Perfumes": {
+    "sin_stock": 11
+   },
+   "Falabella": {
+    "leidos": 2
+   },
+   "MyShop": {
+    "leidos": 11
+   },
+   "PC Express": {
+    "leidos": 9
+   },
+   "PC Factory": {
+    "leidos": 7
+   },
+   "Paris": {
+    "leidos": 4
+   },
+   "Ripley": {
+    "leidos": 16
+   },
+   "Silk Perfumes": {
+    "sin_stock": 30
+   },
+   "Zona Perfumes": {
+    "sin_stock": 7
+   },
+   "adidas": {
+    "leidos": 1
+   }
+  },
+  "avisos": [
+   "Zona Perfumes no acepta lectura directa hoy; se usa Tavily",
+   "Paris no acepta lectura directa hoy; se usa Tavily",
+   "Silk Perfumes no acepta lectura directa hoy; se usa Tavily",
+   "Elite Perfumes no acepta lectura directa hoy; se usa Tavily",
+   "Bestmart no acepta lectura directa hoy; se usa Tavily",
+   "Perfumisimo no acepta lectura directa hoy; se usa Tavily",
+   "283 fichas quedaron para mañana por el tope de créditos"
   ]
  },
  "ofertas": [
