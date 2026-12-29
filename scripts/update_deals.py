@@ -170,6 +170,7 @@ class Corrida:
                 texto = r.get("raw_content") or ""
                 leidas = leer_markdown(t, r["url"], "", texto, categorias.get(r["url"], t.rubros[0]))
                 for o in leidas:
+                    o.sin_fecha = True
                     self.muestras[(o.tienda, o.ficha)] = muestra(texto, o.titulo)
                 self._registrar(leidas, tavily=True)
                 if not leidas:
@@ -186,7 +187,8 @@ class Corrida:
             if not categoria or (pid in self.vistos_hoy and not corregir):
                 continue
             if corregir and self.h["productos"][pid]["obs"][-1]["p"] == o.precio and not excluir(o):
-                continue        # coinciden: se conserva la lectura de la ficha, que trae el tachado
+                self.h["productos"][pid]["obs"][-1].pop("c", None)
+                continue        # coinciden: precio confirmado, y se conserva el tachado de la ficha
             o.categoria = categoria
             motivo = excluir(o)
             if motivo:

@@ -6,7 +6,7 @@
   "revisados": 166,
   "desde": "2026-12-29",
   "ofertas_reales": 0,
-  "posibles_inflados": 2,
+  "posibles_inflados": 1,
   "filtrados": {
    "reacondicionado": 0,
    "formato": 9,
@@ -178,6 +178,5 @@
  },
  "ofertas": [
 {"id":"dperfumes-088f233bb2","titulo":"Gucci Bloom Eau de Parfum 100 ml - Gucci","categoria":"perfumes","url":"https://dperfumes.cl/gucci-bloom-edp-100-ml-gucci","imagen":"https://dperfumes.cl/wp-content/uploads/2022/06/gucci-bloom-eau-de-parfum-100-ml-gucci.webp","tienda":{"id":"dperfumes","nombre":"Dperfumes"},"vendedor":{"nombre":"Dperfumes","oficial":true},"precio":{"actual":109200,"medio":"unico","tarjeta":null,"tachado":182000},"referencia":{"valor":182990,"fuente":"solotodo","tiendas":1},"descuento_real":40.3,"descuento_anunciado":40.0,"oferta_real":false,"posible_inflado":false,"exceso_tachado":null,"verificaciones":["Bajo referencia SoloTodo"],"perfume":{"ml":100,"concentracion":"EDP","tester":false,"estuche":false,"precio_100ml":109200}},
-{"id":"silk-e0e42dac2f","titulo":"Armaf Club De Nuit Woman EDP 105 ml","categoria":"perfumes","url":"https://silkperfumes.cl/products/club-de-nuit-women-edp-105ml-armf4","imagen":null,"tienda":{"id":"silk","nombre":"Silk Perfumes"},"vendedor":{"nombre":"Silk Perfumes","oficial":true},"precio":{"actual":25990,"medio":"unico","tarjeta":null,"tachado":54990},"referencia":{"valor":26390,"fuente":"solotodo","tiendas":3},"descuento_real":1.5,"descuento_anunciado":52.7,"oferta_real":false,"posible_inflado":true,"exceso_tachado":108,"verificaciones":[],"perfume":{"ml":105,"concentracion":"EDP","tester":false,"estuche":false,"precio_100ml":24752}},
-{"id":"elite-c50410ca42","titulo":"Sabrina Carpenter Sweet Tooth EDP 30ML (M)","categoria":"perfumes","url":"https://www.eliteperfumes.cl/products/sabrina-carpenter-sweettooth-edp-30ml-m","imagen":null,"tienda":{"id":"elite","nombre":"Elite Perfumes"},"vendedor":{"nombre":"Elite Perfumes","oficial":true},"precio":{"actual":28990,"medio":"unico","tarjeta":null,"tachado":48990},"referencia":{"valor":23990,"fuente":"solotodo","tiendas":2},"descuento_real":-20.8,"descuento_anunciado":40.8,"oferta_real":false,"posible_inflado":true,"exceso_tachado":104,"verificaciones":[],"perfume":{"ml":30,"concentracion":"EDP","tester":false,"estuche":false,"precio_100ml":96633}}
+{"id":"silk-e0e42dac2f","titulo":"Armaf Club De Nuit Woman EDP 105 ml","categoria":"perfumes","url":"https://silkperfumes.cl/products/club-de-nuit-women-edp-105ml-armf4","imagen":null,"tienda":{"id":"silk","nombre":"Silk Perfumes"},"vendedor":{"nombre":"Silk Perfumes","oficial":true},"precio":{"actual":25990,"medio":"unico","tarjeta":null,"tachado":54990},"referencia":{"valor":26390,"fuente":"solotodo","tiendas":3},"descuento_real":1.5,"descuento_anunciado":52.7,"oferta_real":false,"posible_inflado":true,"exceso_tachado":108,"verificaciones":[],"perfume":{"ml":105,"concentracion":"EDP","tester":false,"estuche":false,"precio_100ml":24752}}
 ]}

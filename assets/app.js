@@ -11,6 +11,7 @@ const MOTIVOS = {
   sin_stock: "Sin stock",
   stock_dudoso: "Con stock que no se pudo confirmar",
   ilegible: "Con precio que no se pudo leer",
+  sin_confirmar: "Con precio sin confirmar: la copia leída no indica su fecha",
   sin_referencia: "Todavía sin precio de referencia",
   bajo_umbral: "Con descuento real menor a 25%",
 };

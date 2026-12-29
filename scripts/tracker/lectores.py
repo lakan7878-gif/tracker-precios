@@ -30,6 +30,7 @@ class Observacion:
     vendedor: str | None = None
     oficial: bool | None = None      # None = marketplace sin vendedor identificado
     imagen: str | None = None
+    sin_fecha: bool = False          # copia de Tavily Extract: no informa de cuándo es
     solotodo_id: int | None = None
     extra: dict = field(default_factory=dict)
 

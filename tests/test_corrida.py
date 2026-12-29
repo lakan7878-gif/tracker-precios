@@ -135,7 +135,13 @@ class CorridaCompleta(unittest.TestCase):
         x._registrar([leido(89990, 165990)], tavily=True)
         x._registrar([leido(137990, solotodo_id=5)], corrige=True)
         self.assertEqual(dia(), [[{"f": HOY.isoformat(), "p": 137990}]])
-        # Si coinciden, se conserva el tachado; una lectura directa de la tienda no se toca.
+        # Si coinciden, queda confirmado.
+        x = u.Corrida(historial_vacio(), HOY, None, None)
+        x._registrar([leido(89990, 165990, sin_fecha=True)], tavily=True)
+        self.assertEqual(dia()[0][0]["c"], 1)
+        x._registrar([leido(89990)], corrige=True)
+        self.assertNotIn("c", dia()[0][0])
+        # Se conserva el tachado; una lectura directa de la tienda no se toca.
         x = u.Corrida(historial_vacio(), HOY, None, None)
         x._registrar([leido(89990, 165990)], tavily=True)
         x._registrar([leido(89990)], corrige=True)

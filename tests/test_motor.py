@@ -139,6 +139,19 @@ class Reglas(Base):
         r = self.evaluar([{"motivo": "reacondicionado", "titulo": "x", "tienda": "SoloTodo", "detalle": ""}])
         self.assertEqual((r["resumen"]["filtrados"]["reacondicionado"], r["resumen"]["revisados"]), (1, 2))
 
+    def test_precio_sin_fecha_no_se_publica_ni_sirve_de_referencia(self):
+        """Caso real: Elite figuraba a $24.493 en una copia vieja y estaba a $12.990."""
+        self.pasado(100000, 10)
+        self.ver(obs(precio=30000, sin_fecha=True))
+        r = self.evaluar()
+        self.assertEqual((r["ofertas"], r["resumen"]["filtrados"]["sin_confirmar"]), ([], 1))
+        self.assertEqual(r["resumen"]["por_tienda"], {"Silk Perfumes": {"sin_confirmar": 1}})
+        for p in self.h["productos"].values():      # ayer se leyó una copia vieja: hoy no crea una oferta falsa
+            p["obs"] = [{"f": (HOY - timedelta(days=1)).isoformat(), "p": 100000, "c": 1}]
+        self.ver(obs(precio=30000))
+        r = self.evaluar()
+        self.assertEqual((r["ofertas"], r["resumen"]["filtrados"]["sin_referencia"]), ([], 1))
+
     def test_resumen_por_tienda(self):
         self.ver(obs())
         malos = [{"motivo": "sin_stock", "titulo": str(i), "tienda": "Elite Perfumes", "detalle": ""} for i in range(9)]

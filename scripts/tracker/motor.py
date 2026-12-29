@@ -19,6 +19,7 @@ MOTIVOS = {
     "sin_stock": "Sin stock",
     "stock_dudoso": "Stock sin confirmar",
     "ilegible": "Precio no legible",
+    "sin_confirmar": "Precio sin confirmar: la copia leída no indica su fecha",
     "sin_referencia": "Todavía sin precio de referencia",
     "bajo_umbral": "Descuento real menor a 25%",
 }
@@ -77,6 +78,8 @@ def registrar(historial: dict, o: Observacion, hoy: date) -> str:
         dia["l"] = o.tachado
     if o.dual:
         dia["d"] = 1
+    if o.sin_fecha:
+        dia["c"] = 1        # se guarda, pero ni se publica ni sirve de referencia
     p["obs"] = sorted([x for x in p["obs"] if x["f"] != dia["f"]] + [dia], key=lambda x: x["f"])
     return pid
 
@@ -97,7 +100,8 @@ def _de_otras_tiendas(pid: str, p: dict, por_clave: dict, hoy: date) -> list[int
         return []
     limite = (hoy - timedelta(days=c.DIAS_VIGENCIA_COMPARACION)).isoformat()
     pares = [q for qid, q in por_clave.get(p["clave"], [])
-             if qid != pid and q["tienda"] != p["tienda"] and q.get("oficial") and q["obs"][-1]["f"] >= limite]
+             if qid != pid and q["tienda"] != p["tienda"] and q.get("oficial") and q["obs"][-1]["f"] >= limite
+             and not q["obs"][-1].get("c")]
     if p["categoria"] == c.PERFUMES:
         # «Dylan Blue» existe para hombre y para mujer: ante la duda no se comparan.
         propio = p["perfume"]["genero"]
@@ -118,7 +122,7 @@ def referencia(pid: str, p: dict, por_clave: dict, mercado: dict, hoy: date) -> 
     3. Mediana de otras tiendas objetivo (mínimo 2).
     4. Historial corto, si no hay con qué más comparar."""
     desde, corte = (hoy - timedelta(days=c.DIAS_HISTORIAL)).isoformat(), hoy.isoformat()
-    previos = [x["p"] for x in p["obs"] if desde <= x["f"] < corte]
+    previos = [x["p"] for x in p["obs"] if desde <= x["f"] < corte and not x.get("c")]
     if len(previos) >= c.MIN_DIAS_HISTORIAL:
         return {"valor": round(median(previos)), "fuente": "historial", "dias": len(previos)}
     propias = c.TIENDAS[p["tienda"]].solotodo + c.TIENDAS[p["tienda"]].solotodo_terceros
@@ -145,7 +149,7 @@ def _medio(t: c.Tienda, dia: dict) -> str:
 
 
 def _verificaciones(p: dict, precio: int, ref: dict, mercado: dict, hoy: date) -> list[str]:
-    previos = [x for x in p["obs"] if x["f"] < hoy.isoformat()]
+    previos = [x for x in p["obs"] if x["f"] < hoy.isoformat() and not x.get("c")]
     salida = []
     if len(previos) >= c.MIN_DIAS_HISTORIAL and precio <= min(x["p"] for x in previos):
         dias = min(c.DIAS_HISTORIAL, (hoy - date.fromisoformat(previos[0]["f"])).days)
@@ -175,7 +179,8 @@ def _por_tienda(historial: dict, hoy: date, excluidos: list[dict]) -> dict:
     cuenta: dict[str, Counter] = {}
     for p in historial["productos"].values():
         if p["obs"][-1]["f"] == hoy.isoformat():
-            cuenta.setdefault(c.TIENDAS[p["tienda"]].nombre, Counter())["leidos"] += 1
+            clave = "sin_confirmar" if p["obs"][-1].get("c") else "leidos"
+            cuenta.setdefault(c.TIENDAS[p["tienda"]].nombre, Counter())[clave] += 1
     for e in excluidos:
         cuenta.setdefault(e["tienda"], Counter())[e["motivo"]] += 1
     return {k: dict(v) for k, v in sorted(cuenta.items())}
@@ -197,6 +202,9 @@ def evaluar(historial: dict, mercado: dict, hoy: date, excluidos: list[dict] | N
         if dia["f"] != hoy.isoformat():
             continue        # un precio de ayer no se publica como si fuera de hoy
         revisados += 1
+        if dia.get("c"):
+            conteo["sin_confirmar"] += 1
+            continue
         ref = referencia(pid, p, por_clave, mercado, hoy)
         if not ref:
             conteo["sin_referencia"] += 1
