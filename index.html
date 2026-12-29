@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tracker Precios Chile</title>
+  <meta name="description" content="Descuentos de tiendas chilenas medidos contra el precio habitual del producto, no contra el precio tachado.">
+  <meta name="theme-color" content="#24122b">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2324122b'/%3E%3Cpath d='M5 9h22v14H5z' fill='%23ffd83d'/%3E%3Cpath d='M9 19h14M9 13h8' stroke='%2324122b' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="module" src="assets/app.js"></script>
+</head>
+<body>
+  <a class="saltar" href="#resultados">Ir a las ofertas</a>
+
+  <header class="cabecera">
+    <p class="marca">Tracker Precios Chile</p>
+    <p class="fecha" id="fecha"></p>
+  </header>
+
+  <div class="aviso" id="aviso-demo" hidden>
+    <strong>Datos de prueba.</strong> Estos precios y descuentos son inventados y no describen ofertas reales de las tiendas.
+    Se reemplazan solos en la primera actualización.
+  </div>
+  <div class="aviso" id="aviso-antiguo" hidden></div>
+
+  <main>
+    <section class="intro">
+      <h1>Descuentos medidos contra el precio habitual, no contra el tachado</h1>
+      <figure class="leyenda">
+        <div class="regla regla--leyenda" aria-hidden="true">
+          <span class="regla__ahorro" style="left:30%;width:32%"></span>
+          <span class="regla__inflado" style="left:62%;width:36%"></span>
+          <span class="regla__hoy" style="left:30%"></span>
+          <span class="regla__habitual" style="left:62%"></span>
+          <span class="regla__tachado regla__tachado--inflado" style="left:98%"></span>
+          <span class="leyenda__texto" style="left:30%"><span class="leyenda__extra">Precio de </span>hoy</span>
+          <span class="leyenda__texto" style="left:62%"><span class="leyenda__extra">Precio </span>habitual</span>
+          <span class="leyenda__texto leyenda__texto--fin" style="left:98%"><span class="leyenda__extra">Precio </span>tachado</span>
+        </div>
+        <figcaption>El descuento real es la distancia entre hoy y lo habitual. Si el tachado supera lo habitual en más de 35%, lo marcamos como posible precio inflado.</figcaption>
+      </figure>
+    </section>
+
+    <nav class="categorias" aria-label="Categoría" id="categorias"></nav>
+
+    <div class="cuerpo">
+      <button type="button" class="boton filtros__abrir" id="abrir-filtros" aria-expanded="false" aria-controls="filtros">Filtros</button>
+      <form class="filtros" id="filtros" aria-label="Filtros">
+        <fieldset>
+          <legend>Descuento real mínimo</legend>
+          <div class="segmentos" id="minimos"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Tienda</legend>
+          <div class="tiendas" id="tiendas"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Mostrar</legend>
+          <label class="interruptor"><input type="checkbox" role="switch" name="ocultarInflados"><span>Ocultar posibles precios inflados</span></label>
+          <label class="interruptor" data-rubro="perfumes"><input type="checkbox" role="switch" name="incluirTesters"><span>Incluir testers</span></label>
+          <label class="interruptor" data-rubro="electronica"><input type="checkbox" role="switch" name="soloTransferencia"><span>En electrónica, solo precio transferencia/efectivo</span></label>
+        </fieldset>
+        <fieldset>
+          <legend>Lista</legend>
+          <div class="segmentos" id="listas"></div>
+        </fieldset>
+        <button type="button" class="enlace" id="limpiar">Restablecer filtros</button>
+      </form>
+
+      <section class="resultados" id="resultados" tabindex="-1" aria-labelledby="titulo-resultados">
+        <div class="resultados__cabeza">
+          <h2 id="titulo-resultados" aria-live="polite">Cargando ofertas…</h2>
+          <label class="orden">Ordenar por
+            <select id="orden">
+              <option value="descuento">Mayor descuento real</option>
+              <option value="precio">Menor precio</option>
+              <option value="ml">Menor precio por 100 ml</option>
+            </select>
+          </label>
+        </div>
+        <div class="ocultos" id="ocultos"></div>
+        <div class="grilla" id="grilla"></div>
+        <section class="inflados" id="inflados" hidden>
+          <h2>Posibles precios inflados</h2>
+          <p>La tienda anuncia una gran rebaja, pero el precio tachado está muy por encima de lo que el producto cuesta habitualmente.</p>
+          <div class="grilla" id="grilla-inflados"></div>
+        </section>
+      </section>
+    </div>
+
+    <section class="filtrados" id="filtrados" hidden>
+      <h2>Lo que quedó fuera</h2>
+      <p id="filtrados-resumen"></p>
+      <dl id="filtrados-conteo"></dl>
+      <details id="filtrados-ejemplos">
+        <summary>Ver ejemplos y motivo</summary>
+        <ul></ul>
+      </details>
+    </section>
+  </main>
+
+  <dialog id="detalle" aria-labelledby="detalle-titulo"></dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <noscript><p class="aviso">Esta página necesita JavaScript para mostrar las ofertas.</p></noscript>
+</body>
+</html>

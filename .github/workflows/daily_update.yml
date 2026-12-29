@@ -1,0 +1,58 @@
+name: Actualización diaria de precios
+
+on:
+  schedule:
+    - cron: "17 11 * * *"   # 08:17 en Chile continental (07:17 en horario de invierno)
+  workflow_dispatch:
+
+permissions:
+  contents: write   # guardar data/*.json
+  pages: write      # pedir la publicación del sitio
+
+concurrency:
+  group: actualizacion-precios
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Probar el motor antifraude
+        run: python -m unittest discover -s tests
+
+      - name: Buscar ofertas y actualizar precios
+        env:
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          TAVILY_MAX_CREDITOS: ${{ vars.TAVILY_MAX_CREDITOS }}
+        run: python scripts/update_deals.py
+
+      - name: Guardar cambios
+        id: guardar
+        run: |
+          git add data/deals.json data/history.json
+          if git diff --cached --quiet; then
+            echo "Sin cambios"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Precios del $(TZ=America/Santiago date +%F)"
+          git pull --rebase
+          git push
+          echo "hubo_cambios=true" >> "$GITHUB_OUTPUT"
+
+      # GitHub Pages no se vuelve a publicar con commits hechos por GITHUB_TOKEN: hay que pedirlo.
+      - name: Publicar en GitHub Pages
+        if: steps.guardar.outputs.hubo_cambios == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent \
+            || echo "::warning::No se pudo publicar el sitio. Revisa que GitHub Pages esté activado en Settings → Pages."
